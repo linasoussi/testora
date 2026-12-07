@@ -1,0 +1,348 @@
+{
+  "feature_id": "F3",
+  "feature_name": "Alertes JavaScript",
+  "student": "Wassim Loussif",
+  "script": "etudiant3_wassim_loussif.py",
+  "url": "https://rahulshettyacademy.com/AutomationPractice/",
+  "executed_at": "2026-12-04T20:48:15",
+  "run_id": "F3-20261204_204751",
+  "log_file": "logs/etudiant3_wassim_loussif_20261204_204751.log",
+  "environment": {
+    "browser": "chrome 158.0.8127.37",
+    "selenium": "4.54.0",
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "viewport": "1366×900"
+  },
+  "total": 5,
+  "passed": 4,
+  "failed": 1,
+  "errors": 0,
+  "pass_rate": 80.0,
+  "duration_ms": 24437,
+  "cases": [
+    {
+      "id": "TC-F3-01",
+      "title": "Alerte avec le nom saisi",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 12232,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie du nom : « TESTORA »",
+          "screenshot": "screenshots/F3/TC-F3-01_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur le bouton « Alert »",
+          "screenshot": "screenshots/F3/TC-F3-01_02.png"
+        },
+        {
+          "n": 3,
+          "text": "Fenêtre alert() : « Hello TESTORA, share this practice page and share your knowledge » → clic sur OK",
+          "screenshot": "screenshots/F3/TC-F3-01_03.png",
+          "dialog": true
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert texte == \"Hello TESTORA, share this practice page and share your knowledge\"",
+          "expected": "\"Hello TESTORA, share this practice page and share your knowledge\"",
+          "actual": "\"Hello TESTORA, share this practice page and share your knowledge\"",
+          "ok": true,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 66,
+          "code": "texte == \"Hello TESTORA, share this practice page and share your knowledge\""
+        }
+      ],
+      "selectors": [
+        {
+          "name": "champ « Enter Your Name »",
+          "by": "id",
+          "value": "name",
+          "wait": "find_element",
+          "line": 55,
+          "found": 1
+        },
+        {
+          "name": "bouton « Alert »",
+          "by": "id",
+          "value": "alertbtn",
+          "wait": "find_element",
+          "line": 58,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F3/TC-F3-01_resultat.png"
+    },
+    {
+      "id": "TC-F3-02",
+      "title": "Confirmer avec OK",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 2713,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie du nom : « QA Team »",
+          "screenshot": "screenshots/F3/TC-F3-02_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur le bouton « Confirm »",
+          "screenshot": "screenshots/F3/TC-F3-02_02.png"
+        },
+        {
+          "n": 3,
+          "text": "Fenêtre confirm() : « Hello QA Team, Are you sure you want to confirm? » → clic sur OK",
+          "screenshot": "screenshots/F3/TC-F3-02_03.png",
+          "dialog": true
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert texte == \"Hello QA Team, Are you sure you want to confirm?\"",
+          "expected": "\"Hello QA Team, Are you sure you want to confirm?\"",
+          "actual": "\"Hello QA Team, Are you sure you want to confirm?\"",
+          "ok": true,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 90,
+          "code": "texte == \"Hello QA Team, Are you sure you want to confirm?\""
+        },
+        {
+          "kind": "assert not",
+          "label": "assert not fenetre_ouverte()",
+          "expected": "False",
+          "actual": "False",
+          "ok": true,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 91,
+          "code": "not fenetre_ouverte()"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "champ « Enter Your Name »",
+          "by": "id",
+          "value": "name",
+          "wait": "find_element",
+          "line": 79,
+          "found": 1
+        },
+        {
+          "name": "bouton « Confirm »",
+          "by": "id",
+          "value": "confirmbtn",
+          "wait": "find_element",
+          "line": 82,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F3/TC-F3-02_resultat.png"
+    },
+    {
+      "id": "TC-F3-03",
+      "title": "Annuler la confirmation",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 3840,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie du nom : « Cancel Case »",
+          "screenshot": "screenshots/F3/TC-F3-03_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur le bouton « Confirm »",
+          "screenshot": "screenshots/F3/TC-F3-03_02.png"
+        },
+        {
+          "n": 3,
+          "text": "Fenêtre confirm() : « Hello Cancel Case, Are you sure you want to confirm? » → clic sur Annuler",
+          "screenshot": "screenshots/F3/TC-F3-03_03.png",
+          "dialog": true
+        },
+        {
+          "n": 4,
+          "text": "La page répond toujours : Radio2 est sélectionné",
+          "screenshot": "screenshots/F3/TC-F3-03_04.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert not",
+          "label": "assert not fenetre_ouverte()",
+          "expected": "False",
+          "actual": "False",
+          "ok": true,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 115,
+          "code": "not fenetre_ouverte()"
+        },
+        {
+          "kind": "assert vrai",
+          "label": "assert radio2.is_selected()",
+          "expected": "True",
+          "actual": "True",
+          "ok": true,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 121,
+          "code": "radio2.is_selected()"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "champ « Enter Your Name »",
+          "by": "id",
+          "value": "name",
+          "wait": "find_element",
+          "line": 104,
+          "found": 1
+        },
+        {
+          "name": "bouton « Confirm »",
+          "by": "id",
+          "value": "confirmbtn",
+          "wait": "find_element",
+          "line": 107,
+          "found": 1
+        },
+        {
+          "name": "bouton Radio2",
+          "by": "css selector",
+          "value": "input[value='radio2']",
+          "wait": "EC.element_to_be_clickable",
+          "line": 118,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F3/TC-F3-03_resultat.png"
+    },
+    {
+      "id": "TC-F3-04",
+      "title": "Le champ se vide après l'alerte",
+      "priority": "Moyenne",
+      "status": "PASS",
+      "duration_ms": 2897,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie du nom : « Reset »",
+          "screenshot": "screenshots/F3/TC-F3-04_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur le bouton « Alert »",
+          "screenshot": "screenshots/F3/TC-F3-04_02.png"
+        },
+        {
+          "n": 3,
+          "text": "Fenêtre alert() : « Hello Reset, share this practice page and share your knowledge » → clic sur OK",
+          "screenshot": "screenshots/F3/TC-F3-04_03.png",
+          "dialog": true
+        },
+        {
+          "n": 4,
+          "text": "Après l'alerte : contenu du champ nom",
+          "screenshot": "screenshots/F3/TC-F3-04_04.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert nom.get_attribute(\"value\") == \"\"",
+          "expected": "\"\"",
+          "actual": "\"\"",
+          "ok": true,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 146,
+          "code": "nom.get_attribute(\"value\") == \"\""
+        }
+      ],
+      "selectors": [
+        {
+          "name": "champ « Enter Your Name »",
+          "by": "id",
+          "value": "name",
+          "wait": "find_element",
+          "line": 134,
+          "found": 1
+        },
+        {
+          "name": "bouton « Alert »",
+          "by": "id",
+          "value": "alertbtn",
+          "wait": "find_element",
+          "line": 137,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F3/TC-F3-04_resultat.png"
+    },
+    {
+      "id": "TC-F3-05",
+      "title": "Alerte sans nom",
+      "priority": "Basse",
+      "status": "FAIL",
+      "duration_ms": 1819,
+      "message": "message affiché : « Hello , share this practice page and share your knowledge » → BUG-F3-01",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Le champ nom est laissé vide",
+          "screenshot": "screenshots/F3/TC-F3-05_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur le bouton « Alert »",
+          "screenshot": "screenshots/F3/TC-F3-05_02.png"
+        },
+        {
+          "n": 3,
+          "text": "Fenêtre alert() : « Hello , share this practice page and share your knowledge » → clic sur OK",
+          "screenshot": "screenshots/F3/TC-F3-05_03.png",
+          "dialog": true
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert not in",
+          "label": "assert \"Hello ,\" not in texte",
+          "expected": "\"Hello ,\" absent",
+          "actual": "message affiché : « Hello , share this practice page and share your knowledge » → BUG-F3-01",
+          "ok": false,
+          "file": "etudiant3_wassim_loussif.py",
+          "line": 170,
+          "code": "\"Hello ,\" not in texte"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "champ « Enter Your Name »",
+          "by": "id",
+          "value": "name",
+          "wait": "find_element",
+          "line": 159,
+          "found": 1
+        },
+        {
+          "name": "bouton « Alert »",
+          "by": "id",
+          "value": "alertbtn",
+          "wait": "find_element",
+          "line": 161,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F3/TC-F3-05_resultat.png"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Éditeurs / OS
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Outils locaux
+.claude/
+
+# Selenium / Chrome
+chromedriver*
+*.crdownload

@@ -1,0 +1,41 @@
+2026-12-04 18:55:45 | ======================================================================
+2026-12-04 18:55:45 | TESTORA · F3 · Alertes JavaScript
+2026-12-04 18:55:45 | Étudiant(e) : Wassim Loussif · script : etudiant3_wassim_loussif.py
+2026-12-04 18:55:45 | ======================================================================
+2026-12-04 18:55:45 | ▶ TC-F3-01 — Alerte avec le nom saisi
+2026-12-04 18:55:51 |     1. Saisie du nom : « TESTORA »
+2026-12-04 18:55:51 |     2. Clic sur le bouton « Alert »
+2026-12-04 18:55:51 |     3. Fenêtre alert() : « Hello TESTORA, share this practice page and share your knowledge » → clic sur OK
+2026-12-04 18:55:51 |       ✓ assert_equal (l.70) Message de l'alerte — attendu 'Hello TESTORA, share this practice page and share your knowledge' · obtenu 'Hello TESTORA, share this practice page and share your knowledge'
+2026-12-04 18:55:51 |   PASS  TC-F3-01 (5612 ms)
+2026-12-04 18:55:51 | ▶ TC-F3-02 — Confirmer avec OK
+2026-12-04 18:55:52 |     1. Saisie du nom : « QA Team »
+2026-12-04 18:55:53 |     2. Clic sur le bouton « Confirm »
+2026-12-04 18:55:53 |     3. Fenêtre confirm() : « Hello QA Team, Are you sure you want to confirm? » → clic sur OK
+2026-12-04 18:55:53 |       ✓ assert_equal (l.81) Message de confirmation — attendu 'Hello QA Team, Are you sure you want to confirm?' · obtenu 'Hello QA Team, Are you sure you want to confirm?'
+2026-12-04 18:55:53 |       ✓ assert_false (l.82) Fenêtre fermée après OK — attendu False · obtenu False
+2026-12-04 18:55:53 |   PASS  TC-F3-02 (1708 ms)
+2026-12-04 18:55:53 | ▶ TC-F3-03 — Annuler la confirmation
+2026-12-04 18:55:54 |     1. Saisie du nom : « Cancel Case »
+2026-12-04 18:55:54 |     2. Clic sur le bouton « Confirm »
+2026-12-04 18:55:54 |     3. Fenêtre confirm() : « Hello Cancel Case, Are you sure you want to confirm? » → clic sur Annuler
+2026-12-04 18:55:54 |       ✓ assert_false (l.93) Fenêtre fermée après Annuler — attendu False · obtenu False
+2026-12-04 18:55:54 |     4. La page répond toujours : Radio2 est sélectionné
+2026-12-04 18:55:54 |       ✓ assert_true (l.98) La page reste utilisable (Radio2 sélectionné) — attendu True · obtenu True
+2026-12-04 18:55:54 |   PASS  TC-F3-03 (1388 ms)
+2026-12-04 18:55:54 | ▶ TC-F3-04 — Le champ se vide après l'alerte
+2026-12-04 18:55:56 |     1. Saisie du nom : « Reset »
+2026-12-04 18:55:56 |     2. Clic sur le bouton « Alert »
+2026-12-04 18:55:56 |     3. Fenêtre alert() : « Hello Reset, share this practice page and share your knowledge » → clic sur OK
+2026-12-04 18:55:56 |     4. Après l'alerte : contenu du champ nom
+2026-12-04 18:55:56 |       ✓ assert_equal (l.111) Contenu du champ nom après l'alerte — attendu '' · obtenu ''
+2026-12-04 18:55:56 |   PASS  TC-F3-04 (1580 ms)
+2026-12-04 18:55:56 | ▶ TC-F3-05 — Alerte sans nom
+2026-12-04 18:55:57 |     1. Le champ nom est laissé vide
+2026-12-04 18:55:57 |     2. Clic sur le bouton « Alert »
+2026-12-04 18:55:57 |     3. Fenêtre alert() : « Hello , share this practice page and share your knowledge » → clic sur OK
+2026-12-04 18:55:58 |       ✕ assert_not_in (l.123) Pas de salutation sans nom → BUG-F3-01 — attendu 'Hello ,' absent · obtenu 'Hello , share this practice page and share your knowledge'
+2026-12-04 18:55:58 |   FAIL  TC-F3-05 (1308 ms) — Pas de salutation sans nom → BUG-F3-01 — attendu : 'Hello ,' absent · obtenu : 'Hello , share this practice page and share your knowledge'
+2026-12-04 18:56:00 | ----------------------------------------------------------------------
+2026-12-04 18:56:00 | BILAN F3 : 4/5 réussis (80.0 %) en 14.4 s
+2026-12-04 18:56:00 | Rapport : results/F3.json · captures : screenshots/F3/

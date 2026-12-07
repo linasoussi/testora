@@ -1,0 +1,36 @@
+2026-12-04 20:45:08 | ======================================================================
+2026-12-04 20:45:08 | TESTORA · F2 · Listes déroulantes
+2026-12-04 20:45:08 | Étudiant(e) : Yassmine Mouaddeb · script : etudiant2_yassmine_mouaddeb.py
+2026-12-04 20:45:08 | ======================================================================
+2026-12-04 20:45:08 | ▶ TC-F2-01 — Choisir une option dans la liste simple
+2026-12-04 20:45:14 |     1. Liste au départ : « Select »
+2026-12-04 20:45:14 |     2. Choix de « Option2 » dans la liste
+2026-12-04 20:45:14 |       ✓ l.55 assert dropdown.first_selected_option.text == "Select"
+2026-12-04 20:45:14 |       ✓ l.59 assert dropdown.first_selected_option.text == "Option2"
+2026-12-04 20:45:14 |       ✓ l.60 assert element.get_attribute("value") == "option2"
+2026-12-04 20:45:14 | TC-F2-01: ✅ PASS (6783 ms)
+2026-12-04 20:45:14 | ▶ TC-F2-02 — Contenu de la liste simple
+2026-12-04 20:45:15 |     1. Options lues : Select, Option1, Option2, Option3
+2026-12-04 20:45:16 |       ✓ l.77 assert len(options_lues) == 4
+2026-12-04 20:45:16 |       ✓ l.78 assert options_lues == ["Select", "Option1", "Option2", "Option3"]
+2026-12-04 20:45:16 | TC-F2-02: ✅ PASS (1278 ms)
+2026-12-04 20:45:16 | ▶ TC-F2-03 — Choisir un pays avec les suggestions
+2026-12-04 20:45:18 |     1. Saisie « Tun » → suggestions : Tunisia, Wallis and Futuna Islands
+2026-12-04 20:45:18 |     2. Clic sur « Tunisia »
+2026-12-04 20:45:19 |       ✓ l.96 assert "Tunisia" in trouves
+2026-12-04 20:45:19 |       ✓ l.102 assert pays.get_attribute("value") == "Tunisia"
+2026-12-04 20:45:19 | TC-F2-03: ✅ PASS (2650 ms)
+2026-12-04 20:45:19 | ▶ TC-F2-04 — Pas de suggestion avec une seule lettre
+2026-12-04 20:45:22 |     1. Saisie « a », 1,5 s plus tard : 0 suggestion(s)
+2026-12-04 20:45:22 |       ✓ l.125 assert nb == 0
+2026-12-04 20:45:23 | TC-F2-04: ✅ PASS (3585 ms)
+2026-12-04 20:45:23 | ▶ TC-F2-05 — 10 suggestions au maximum
+2026-12-04 20:45:25 |     1. Saisie « an » → 86 suggestions affichées
+2026-12-04 20:45:26 |       ✕ l.143 assert nb <= 10
+2026-12-04 20:45:26 | TC-F2-05: ❌ FAIL (3097 ms) - 86 suggestions affichées au lieu de 10 maximum → BUG-F2-01
+2026-12-04 20:45:26 | ----------------------------------------------------------------------
+2026-12-04 20:45:26 | Synthèse des résultats automatisés
+2026-12-04 20:45:26 | Fonctionnalité                     Cas  PASS  FAIL    Taux
+2026-12-04 20:45:26 | Listes déroulantes                   5     4     1     80%
+2026-12-04 20:45:26 | BILAN F2 : 4/5 réussis (80.0 %) en 18.4 s
+2026-12-04 20:45:26 | Rapport : results/F2.json · captures : screenshots/F2/

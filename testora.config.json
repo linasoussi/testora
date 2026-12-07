@@ -1,0 +1,17 @@
+{
+  "_comment": "Configuration unique TESTORA. Après modification, relancer : python 04_Valeur_Ajoutee_TESTORA/reports/build_reports.py",
+  "group_name": "TESTORA",
+  "tagline": "Chaque test laisse une preuve.",
+  "class": "[3 bis 3]",
+  "academic_year": "2026-2027",
+  "teacher": "[ahmed benmansour]",
+  "site": {
+    "name": "Rahul Shetty Automation Practice",
+    "url": "https://rahulshettyacademy.com/AutomationPractice/"
+  },
+  "members": [
+    { "id": "E1", "name": "Lina Soussi", "initials": "LS", "role": "Testeuse QA · Boutons radio & cases à cocher", "feature": "F1", "script": "etudiant1_lina_soussi.py" },
+    { "id": "E2", "name": "Yassmine Mouaddeb", "initials": "YM", "role": "Testeuse QA · Listes déroulantes", "feature": "F2", "script": "etudiant2_yassmine_mouaddeb.py" },
+    { "id": "E3", "name": "Wassim Loussif", "initials": "WL", "role": "Testeur QA · Alertes JavaScript", "feature": "F3", "script": "etudiant3_wassim_loussif.py" }
+  ]
+}

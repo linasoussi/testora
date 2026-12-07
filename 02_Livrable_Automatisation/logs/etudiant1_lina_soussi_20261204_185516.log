@@ -1,0 +1,37 @@
+2026-12-04 18:55:16 | ======================================================================
+2026-12-04 18:55:16 | TESTORA · F1 · Boutons radio et cases à cocher
+2026-12-04 18:55:16 | Étudiant(e) : Lina Soussi · script : etudiant1_lina_soussi.py
+2026-12-04 18:55:16 | ======================================================================
+2026-12-04 18:55:16 | ▶ TC-F1-01 — Choisir un bouton radio
+2026-12-04 18:55:21 |     1. Page ouverte : aucun bouton radio n'est choisi
+2026-12-04 18:55:21 |       ✓ assert_equal (l.45) Aucun bouton choisi au départ — attendu [] · obtenu []
+2026-12-04 18:55:21 |     2. Clic sur Radio1
+2026-12-04 18:55:21 |       ✓ assert_true (l.49) Radio1 est sélectionné — attendu True · obtenu True
+2026-12-04 18:55:21 |       ✓ assert_equal (l.50) Radio1 est le SEUL bouton sélectionné — attendu ['radio1'] · obtenu ['radio1']
+2026-12-04 18:55:21 |   PASS  TC-F1-01 (5052 ms)
+2026-12-04 18:55:21 | ▶ TC-F1-02 — Un seul bouton radio à la fois
+2026-12-04 18:55:22 |     1. Clic sur Radio1
+2026-12-04 18:55:22 |     2. Clic sur Radio3 : Radio1 doit se désélectionner
+2026-12-04 18:55:22 |       ✓ assert_false (l.61) Radio1 n'est plus sélectionné — attendu False · obtenu False
+2026-12-04 18:55:22 |       ✓ assert_true (l.62) Radio3 est sélectionné — attendu True · obtenu True
+2026-12-04 18:55:22 |       ✓ assert_equal (l.63) Un seul bouton sélectionné — attendu ['radio3'] · obtenu ['radio3']
+2026-12-04 18:55:23 |   PASS  TC-F1-02 (1078 ms)
+2026-12-04 18:55:23 | ▶ TC-F1-03 — Cocher puis décocher une case
+2026-12-04 18:55:24 |       ✓ assert_false (l.69) Option1 décochée au départ — attendu False · obtenu False
+2026-12-04 18:55:24 |     1. 1er clic sur Option1 → la case est cochée
+2026-12-04 18:55:24 |       ✓ assert_true (l.72) Option1 cochée après le 1er clic — attendu True · obtenu True
+2026-12-04 18:55:24 |     2. 2e clic sur Option1 → la case est décochée
+2026-12-04 18:55:24 |       ✓ assert_false (l.75) Option1 décochée après le 2e clic — attendu False · obtenu False
+2026-12-04 18:55:24 |   PASS  TC-F1-03 (1270 ms)
+2026-12-04 18:55:24 | ▶ TC-F1-04 — Cocher plusieurs cases
+2026-12-04 18:55:25 |     1. Option1, Option2 et Option3 cochées
+2026-12-04 18:55:25 |       ✓ assert_equal (l.85) Les 3 cases sont cochées en même temps — attendu [True, True, True] · obtenu [True, True, True]
+2026-12-04 18:55:25 |   PASS  TC-F1-04 (1006 ms)
+2026-12-04 18:55:25 | ▶ TC-F1-05 — Cocher une case en cliquant sur son texte
+2026-12-04 18:55:26 |     1. Clic sur le mot « Option2 » (pas sur la case)
+2026-12-04 18:55:27 |     2. Diagnostic : le texte pointe vers id=« benz », champ relié = None
+2026-12-04 18:55:27 |       ✕ assert_equal (l.102) Le libellé pointe vers l'id de la case (attribut for) → BUG-F1-01 — attendu 'checkBoxOption2' · obtenu 'benz'
+2026-12-04 18:55:27 |   FAIL  TC-F1-05 (1544 ms) — Le libellé pointe vers l'id de la case (attribut for) → BUG-F1-01 — attendu : 'checkBoxOption2' · obtenu : 'benz'
+2026-12-04 18:55:29 | ----------------------------------------------------------------------
+2026-12-04 18:55:29 | BILAN F1 : 4/5 réussis (80.0 %) en 12.8 s
+2026-12-04 18:55:29 | Rapport : results/F1.json · captures : screenshots/F1/

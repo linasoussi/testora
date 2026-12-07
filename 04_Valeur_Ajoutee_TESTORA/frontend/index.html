@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TESTORA · Quality Intelligence — campagne de test manuelle et automatisée (Selenium · Python), analysée et scellée.">
+  <meta name="color-scheme" content="light dark">
+  <title>TESTORA · Quality Intelligence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/testora.css?v=2">
+  <link rel="stylesheet" href="css/experience.css?v=2">
+  <link rel="stylesheet" href="css/assistant.css?v=2">
+  <script>/* thème appliqué avant le rendu : pas de flash */
+    document.documentElement.dataset.theme = localStorage.getItem("testora-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body>
+  <!-- Icônes (sprite SVG, aucune dépendance) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M7 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1"/><path d="M8 12l2 2 4-4M8 17h8"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></symbol>
+      <symbol id="i-console" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+      <symbol id="i-cases" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+      <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M9 4l1.5 2M15 4l-1.5 2M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2"/></symbol>
+      <symbol id="i-engine" viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/><path d="M19 17l.8 1.7 1.7.8-1.7.8L19 22l-.8-1.7-1.7-.8 1.7-.8z"/></symbol>
+      <symbol id="i-mutation" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+      <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></symbol>
+      <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <aside class="side" id="side">
+    <a class="brand" href="#overview">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>
+      <span><b>TESTORA</b><small id="tagline"></small></span>
+    </a>
+    <nav id="nav" aria-label="Sections du dashboard">
+      <p class="nav-h">Pilotage</p>
+      <a href="#overview"><svg class="ic"><use href="#i-overview"/></svg>Vue d'ensemble</a>
+      <a href="#plan"><svg class="ic"><use href="#i-plan"/></svg>Plan de test<em class="new">Nouveau</em></a>
+      <a href="#replay"><svg class="ic"><use href="#i-replay"/></svg>Test Replay</a>
+      <a href="#console"><svg class="ic"><use href="#i-console"/></svg>Console live<em class="new">Nouveau</em></a>
+      <a href="#cases"><svg class="ic"><use href="#i-cases"/></svg>Cas de test<em class="count" id="nav-cases"></em></a>
+      <a href="#analytics"><svg class="ic"><use href="#i-analytics"/></svg>Test Analytics</a>
+      <p class="nav-h">Intelligence</p>
+      <a href="#bugs"><svg class="ic"><use href="#i-bug"/></svg>Bug Intelligence<em class="count crit" id="nav-bugs"></em></a>
+      <a href="#engine"><svg class="ic"><use href="#i-engine"/></svg>Quality Engine</a>
+      <a href="#mutation"><svg class="ic"><use href="#i-mutation"/></svg>Mutation Lab</a>
+      <a href="#seal"><svg class="ic"><use href="#i-seal"/></svg>Sceau de preuve</a>
+      <p class="nav-h">Projet</p>
+      <a href="#team"><svg class="ic"><use href="#i-team"/></svg>Équipe</a>
+      <a href="#reports"><svg class="ic"><use href="#i-report"/></svg>Rapports</a>
+    </nav>
+    <div class="side-seal" id="side-seal"></div>
+  </aside>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="burger" type="button" aria-label="Ouvrir le menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="crumb"><span id="crumb-group">Pilotage</span><svg class="ic sm"><use href="#i-arrow"/></svg><b id="crumb-title">Vue d'ensemble</b></div>
+      <button class="search-btn" id="open-palette" type="button"><svg class="ic"><use href="#i-search"/></svg><span>Rechercher un cas, un bug, une page…</span><kbd>/</kbd></button>
+      <div class="top-actions">
+        <a class="seal-chip" href="#seal" id="seal-chip" title="Sceau de preuve de la campagne"></a>
+        <button class="btn sm present" id="present-btn" type="button"><svg class="ic"><use href="#i-present"/></svg><span>Mode soutenance</span></button>
+        <button class="icon-btn" id="print-btn" type="button" aria-label="Imprimer / exporter la page" title="Imprimer / exporter en PDF"><svg class="ic"><use href="#i-print"/></svg></button>
+        <button class="icon-btn" id="theme" type="button" aria-label="Changer de thème" title="Mode clair / sombre"><svg class="ic"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ======================= VUE D'ENSEMBLE ======================= -->
+      <section id="overview" class="view" data-group="Pilotage" data-title="Vue d'ensemble">
+        <header class="hero">
+          <div class="hero-txt">
+            <p class="status-chip"><i class="pulse"></i><span id="hero-eyebrow"></span></p>
+            <h1>Chaque test laisse<br><em>une preuve.</em></h1>
+            <p class="lead">Campagne de test manuelle et automatisée (Selenium WebDriver · Python), consolidée, analysée,
+              mise à l'épreuve par mutation et scellée par une empreinte numérique vérifiable.</p>
+            <div class="hero-cta">
+              <a class="btn" href="#console"><svg class="ic"><use href="#i-play"/></svg>Lancer la console</a>
+              <a class="btn ghost" href="#replay">Rejouer un test</a>
+              <a class="btn ghost" href="#seal">Vérifier le sceau</a>
+            </div>
+            <div class="hero-meta" id="hero-meta"></div>
+          </div>
+          <div class="hero-dna"><div class="orbit o1"></div><div class="orbit o2"></div><div id="hero-dna"></div></div>
+        </header>
+        <div id="kpis" class="kpis"></div>
+        <div class="grid2">
+          <article class="card"><div class="card-h"><h3>Décision qualité</h3><span class="badge soft">Quality Engine</span></div><div id="decision"></div></article>
+          <article class="card"><div class="card-h"><h3>Matrice des verdicts</h3><span class="hint">M = manuel · A = automatisé</span></div><div id="heat"></div></article>
+        </div>
+        <article class="card"><div class="card-h"><h3>Parcours de la campagne</h3><span class="hint">De la conception à la preuve</span></div><div id="journey" class="journey"></div></article>
+        <div id="members" class="grid3"></div>
+      </section>
+
+      <!-- ======================= PLAN DE TEST ======================= -->
+      <section id="plan" class="view" data-group="Pilotage" data-title="Plan de test">
+        <div class="head"><h2>Plan de test & traçabilité</h2><p class="hint">Objectif, périmètre, risques et critères de réussite de chaque fonctionnalité, reliés aux cas, aux anomalies et aux mutants.</p></div>
+        <div class="tabs" id="plan-tabs" role="tablist"></div>
+        <div id="plan-body"></div>
+        <article class="card"><div class="card-h"><h3>Matrice de traçabilité</h3><span class="hint">Risque → cas → verdicts → anomalie → mutants détectés</span></div><div class="table-wrap" id="trace"></div></article>
+      </section>
+
+      <!-- ======================= REPLAY ======================= -->
+      <section id="replay" class="view" data-group="Pilotage" data-title="Test Replay">
+        <div class="head"><h2>Test Replay</h2><p class="hint">Chaque cas automatisé rejoué étape par étape, avec les vraies captures de l'exécution · <kbd>←</kbd> <kbd>→</kbd></p></div>
+        <div class="replay">
+          <div class="rp-list" id="rp-list"></div>
+          <div class="rp-stage card">
+            <div class="rp-top"><div><code id="rp-id"></code> <b id="rp-title"></b></div><span id="rp-badge"></span></div>
+            <div class="rp-screen">
+              <div class="browser-bar"><i></i><i></i><i></i><span id="rp-url"></span></div>
+              <img id="rp-img" alt="Capture de l'étape"><div class="rp-cap" id="rp-cap"></div>
+              <div class="rp-progress"><i id="rp-progress"></i></div>
+            </div>
+            <div class="rp-ctrl">
+              <button id="rp-prev" type="button" aria-label="Étape précédente">◀</button>
+              <button id="rp-play" type="button" class="play">▶ Lecture</button>
+              <button id="rp-next" type="button" aria-label="Étape suivante">▶</button>
+              <div class="rp-dots" id="rp-dots"></div>
+            </div>
+            <div class="rp-meta" id="rp-meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= CONSOLE LIVE ======================= -->
+      <section id="console" class="view" data-group="Pilotage" data-title="Console live">
+        <div class="head"><h2>Console live</h2><p class="hint">Rejoue l'exécution Selenium telle qu'elle s'est affichée dans le terminal : étapes, assertions avec leur ligne de code, verdicts et durées réelles.</p></div>
+        <div class="console-grid">
+          <div class="term card">
+            <div class="term-bar">
+              <i></i><i></i><i></i>
+              <span id="term-title">python run_all.py</span>
+              <div class="term-ctrl">
+                <select id="term-feature" aria-label="Fonctionnalité à rejouer"><option value="">Toute la campagne</option></select>
+                <select id="term-speed" aria-label="Vitesse"><option value="1">×1</option><option value="2" selected>×2</option><option value="5">×5</option><option value="20">×20</option></select>
+                <button id="term-run" type="button" class="btn sm"><svg class="ic"><use href="#i-play"/></svg><span>Exécuter</span></button>
+              </div>
+            </div>
+            <pre class="term-out" id="term-out" aria-live="polite"></pre>
+          </div>
+          <aside class="term-side">
+            <div class="card live-card"><small>Progression</small><b id="live-pct">0 %</b><div class="bar big"><i id="live-bar"></i></div><span class="hint" id="live-case">En attente…</span></div>
+            <div class="card live-card"><div class="live-row"><div><small>Réussis</small><b class="ok" id="live-pass">0</b></div><div><small>Échoués</small><b class="ko" id="live-fail">0</b></div><div><small>Assertions</small><b id="live-assert">0</b></div></div></div>
+            <div class="card live-card"><small>Temps Selenium simulé</small><b id="live-time">0,0 s</b><span class="hint">Durées réelles mesurées le jour de l'exécution</span></div>
+            <div class="card live-card" id="live-env"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ======================= CAS ======================= -->
+      <section id="cases" class="view" data-group="Pilotage" data-title="Cas de test">
+        <div class="head"><h2>Cas de test</h2><p class="hint">Fiche manuelle et exécution automatisée côte à côte.</p></div>
+        <div class="filters">
+          <label class="field"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Rechercher un cas, une donnée, un résultat…"></label>
+          <select id="f-feature"><option value="">Toutes les fonctionnalités</option></select>
+          <select id="f-status"><option value="">Tous les verdicts</option><option>PASS</option><option>FAIL</option></select>
+          <span class="hint" id="case-count"></span>
+        </div>
+        <div id="case-list"></div>
+      </section>
+
+      <!-- ======================= ANALYTICS ======================= -->
+      <section id="analytics" class="view" data-group="Pilotage" data-title="Test Analytics">
+        <div class="head"><h2>Test Analytics</h2><p class="hint">Comparaison manuel / automatisé, durées et répartition des cas.</p></div>
+        <div class="grid2">
+          <article class="card"><h3>Réussite · manuel vs automatisé</h3>
+            <div class="legend"><span><i style="background:var(--s1)"></i>Manuel</span><span><i style="background:var(--s2)"></i>Automatisé</span></div>
+            <div id="chart-rates" class="chart"></div></article>
+          <article class="card"><h3>Durée de chaque cas automatisé</h3><p class="hint">Secondes mesurées par le framework · trait pointillé = 10 s</p>
+            <div id="chart-durations" class="chart"></div></article>
+        </div>
+        <div class="grid2">
+          <article class="card"><h3>Répartition par priorité</h3><div id="chart-priority" class="donut-wrap"></div></article>
+          <article class="card"><h3>Répartition par type de test</h3><div id="chart-type" class="donut-wrap"></div></article>
+        </div>
+        <article class="card"><h3>Comparaison par fonctionnalité</h3><div class="table-wrap" id="compare-table"></div></article>
+      </section>
+
+      <!-- ======================= BUGS ======================= -->
+      <section id="bugs" class="view" data-group="Intelligence" data-title="Bug Intelligence">
+        <div class="head"><h2>Bug Intelligence</h2><p class="hint">Toutes les anomalies, avec reproduction, impact et correction proposée.</p></div>
+        <div class="grid3" id="bug-stats"></div>
+        <div id="bug-list"></div>
+      </section>
+
+      <!-- ======================= ENGINE ======================= -->
+      <section id="engine" class="view" data-group="Intelligence" data-title="Quality Engine">
+        <div class="head"><h2>Quality Intelligence Engine</h2><p class="hint">Recommandations calculées par <code>quality_engine.py</code> à partir des résultats croisés.</p></div>
+        <div id="reco"></div>
+      </section>
+
+      <!-- ======================= MUTATION LAB ======================= -->
+      <section id="mutation" class="view" data-group="Intelligence" data-title="Mutation Lab">
+        <div class="head"><h2>Mutation Lab · « Qui teste les tests ? »</h2>
+          <p class="hint">Des bugs sont injectés volontairement dans des copies de la page ; on mesure si nos scripts les détectent, puis on prouve nos correctifs.</p></div>
+        <div id="mut-kpis" class="kpis"></div>
+        <div class="grid2">
+          <article class="card"><h3>Score de mutation</h3><div id="mut-ring" class="mut-ring"></div></article>
+          <article class="card"><h3>Correctifs prouvés</h3><p class="hint">Les corrections des fiches d'anomalie appliquées à une copie de la page, puis les 15 tests relancés.</p><div id="mut-fixes"></div></article>
+        </div>
+        <div id="mut-list"></div>
+      </section>
+
+      <!-- ======================= SCEAU ======================= -->
+      <section id="seal" class="view" data-group="Intelligence" data-title="Sceau de preuve">
+        <div class="head"><h2>Sceau de preuve TESTORA</h2><p class="hint">Notre signature : une empreinte SHA-256 de toutes les preuves de la campagne.</p></div>
+        <div class="seal-wrap card">
+          <div class="seal-svg"><div class="orbit o1"></div><div id="seal-svg"></div></div>
+          <div class="seal-info">
+            <p class="eyebrow">Identifiant de la campagne</p>
+            <div class="seal-id" id="seal-id"></div>
+            <p class="hint">Empreinte complète <button type="button" class="copy" id="copy-sha">Copier</button></p><code id="seal-sha" class="sha"></code>
+            <ol class="seal-how">
+              <li>Chaque script capture chaque étape et le verdict de chaque cas.</li>
+              <li>Le Quality Engine calcule l'empreinte de <b id="seal-files"></b> fichiers : catalogue manuel, résultats JSON, captures.</li>
+              <li>L'identifiant est imprimé sur chaque page des rapports PDF ; le motif « ADN qualité » est unique à cette campagne.</li>
+              <li>Une capture retouchée ou un verdict modifié ⇒ le sceau devient <b>invalide</b>.</li>
+            </ol>
+            <pre>python 04_Valeur_Ajoutee_TESTORA/quality_engine/verifier_sceau.py</pre>
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="card mini"><b>Anneau intérieur</b><p>Un segment par cas : vert réussi, rouge échoué.</p></div>
+          <div class="card mini"><b>Rayons extérieurs</b><p>Tracés à partir de l'empreinte : deux campagnes ne se ressemblent jamais.</p></div>
+          <div class="card mini"><b>Centre</b><p>Les 12 premiers caractères de l'empreinte, comme sur les rapports.</p></div>
+        </div>
+      </section>
+
+      <!-- ======================= ÉQUIPE ======================= -->
+      <section id="team" class="view" data-group="Projet" data-title="Équipe">
+        <div class="head"><h2>Équipe</h2><p class="hint">Une fonctionnalité par étudiant, testée manuellement puis automatiquement.</p></div>
+        <div id="team-grid" class="grid3"></div>
+      </section>
+
+      <!-- ======================= RAPPORTS ======================= -->
+      <section id="reports" class="view" data-group="Projet" data-title="Rapports">
+        <div class="head"><h2>Rapports générés</h2><p class="hint">Produits par <code>build_reports.py</code> à partir des données réelles.</p></div>
+        <div class="grid3" id="docs"></div>
+        <article class="card"><h3>Relancer toute la campagne</h3>
+<pre>cd 02_Livrable_Automatisation
+python run_all.py                                        # 3 scripts + Quality Engine
+python ../04_Valeur_Ajoutee_TESTORA/reports/build_reports.py   # tous les PDF</pre>
+          <p class="hint">Dans VS Code : Ctrl+Shift+D → choisir une configuration → F5.</p></article>
+      </section>
+    </main>
+    <footer class="foot" id="foot"></footer>
+  </div>
+
+  <!-- Palette de commandes -->
+  <dialog id="palette" aria-label="Recherche rapide">
+    <div class="pal-in"><svg class="ic"><use href="#i-search"/></svg><input id="pal-q" autocomplete="off" placeholder="Aller à une page, un cas (TC-F2-05), un bug, un mutant…"><kbd>Échap</kbd></div>
+    <div class="pal-list" id="pal-list" role="listbox"></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>/</kbd> rechercher · <kbd>Ctrl</kbd>+<kbd>K</kbd> ORA</span></div>
+  </dialog>
+
+  <!-- Mode soutenance -->
+  <div class="pres" id="pres" hidden>
+    <div class="pres-top"><span class="pres-step" id="pres-step"></span><b id="pres-title"></b><span class="pres-timer" id="pres-timer">20:00</span></div>
+    <p class="pres-notes" id="pres-notes"></p>
+    <div class="pres-ctrl">
+      <button type="button" id="pres-prev" aria-label="Étape précédente">◀</button>
+      <div class="pres-dots" id="pres-dots"></div>
+      <button type="button" id="pres-next" aria-label="Étape suivante">▶</button>
+      <button type="button" id="pres-exit" class="exit">Quitter</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="tip" role="tooltip"></div>
+  <dialog id="zoom"><img alt="Capture agrandie"><form method="dialog"><button class="btn sm">Fermer</button></form></dialog>
+  <script src="data/testora-data.js"></script>
+  <script src="js/testora.js?v=2"></script>
+  <script src="js/experience.js?v=2"></script>
+  <script src="js/assistant.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+2026-12-04 20:46:59 | ======================================================================
+2026-12-04 20:46:59 | TESTORA · F1 · Boutons radio et cases à cocher
+2026-12-04 20:46:59 | Étudiant(e) : Lina Soussi · script : etudiant1_lina_soussi.py
+2026-12-04 20:46:59 | ======================================================================
+2026-12-04 20:46:59 | ▶ TC-F1-01 — Choisir un bouton radio
+2026-12-04 20:47:08 |     1. Page ouverte : aucun bouton radio n'est choisi
+2026-12-04 20:47:08 |     2. Clic sur Radio1
+2026-12-04 20:47:09 |       ✓ l.46 assert not any(r.is_selected() for r in radios)
+2026-12-04 20:47:09 |       ✓ l.51 assert radios[0].is_selected()
+2026-12-04 20:47:09 |       ✓ l.52 assert choisis == ["radio1"]
+2026-12-04 20:47:09 | TC-F1-01: ✅ PASS (9431 ms)
+2026-12-04 20:47:09 | ▶ TC-F1-02 — Un seul bouton radio à la fois
+2026-12-04 20:47:11 |     1. Clic sur Radio1
+2026-12-04 20:47:11 |     2. Clic sur Radio3 : Radio1 doit se désélectionner
+2026-12-04 20:47:12 |       ✓ l.72 assert not radio1.is_selected()
+2026-12-04 20:47:12 |       ✓ l.73 assert radio3.is_selected()
+2026-12-04 20:47:12 | TC-F1-02: ✅ PASS (2479 ms)
+2026-12-04 20:47:12 | ▶ TC-F1-03 — Cocher puis décocher une case
+2026-12-04 20:47:14 |     1. 1er clic sur Option1 → la case est cochée
+2026-12-04 20:47:14 |     2. 2e clic sur Option1 → la case est décochée
+2026-12-04 20:47:14 |       ✓ l.87 assert not option1.is_selected()
+2026-12-04 20:47:14 |       ✓ l.91 assert option1.is_selected()
+2026-12-04 20:47:14 |       ✓ l.95 assert not option1.is_selected()
+2026-12-04 20:47:14 | TC-F1-03: ✅ PASS (2420 ms)
+2026-12-04 20:47:14 | ▶ TC-F1-04 — Cocher plusieurs cases
+2026-12-04 20:47:17 |     1. Option1, Option2 et Option3 cochées
+2026-12-04 20:47:17 |       ✓ l.115 assert len(cases) == 3
+2026-12-04 20:47:17 |       ✓ l.116 assert etats == [True, True, True]
+2026-12-04 20:47:17 | TC-F1-04: ✅ PASS (2455 ms)
+2026-12-04 20:47:17 | ▶ TC-F1-05 — Cocher une case en cliquant sur son texte
+2026-12-04 20:47:19 |     1. Clic sur le mot « Option2 » (pas sur la case)
+2026-12-04 20:47:19 |     2. Diagnostic : le texte pointe vers id=« benz »
+2026-12-04 20:47:20 |       ✕ l.139 assert cible == "checkBoxOption2"
+2026-12-04 20:47:20 | TC-F1-05: ❌ FAIL (2343 ms) - le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01
+2026-12-04 20:47:20 | ----------------------------------------------------------------------
+2026-12-04 20:47:20 | Synthèse des résultats automatisés
+2026-12-04 20:47:20 | Fonctionnalité                     Cas  PASS  FAIL    Taux
+2026-12-04 20:47:20 | Boutons radio et cases à cocher      5     4     1     80%
+2026-12-04 20:47:20 | BILAN F1 : 4/5 réussis (80.0 %) en 20.3 s
+2026-12-04 20:47:20 | Rapport : results/F1.json · captures : screenshots/F1/

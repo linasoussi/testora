@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>TESTORA · Rapport de test manuel</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #1b1b1f; font-size: 10.2pt; line-height: 1.55; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 6pt; }
+h2 { font-size: 16pt; margin: 0 0 10pt; padding: 0 0 5pt; border-bottom: 2.5px solid #6a4ce2; break-after: avoid; }
+h3 { font-size: 12pt; margin: 16pt 0 6pt; break-after: avoid; color: #2b1f6b; }
+h4 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .09em; color: #6a4ce2; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.muted { color: #666; }
+.page { break-before: page; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9pt; }
+tr { break-inside: avoid; }
+th { background: #f1effc; color: #2b1f6b; text-align: left; padding: 5pt 7pt; border: 1px solid #ddd8f6; font-weight: 600; }
+td { padding: 5pt 7pt; border: 1px solid #e6e6ea; vertical-align: top; }
+td.c, th.c { text-align: center; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.nw { white-space: nowrap; }
+ol, ul { margin: 0; padding-left: 15pt; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+.badge { display: inline-block; padding: 1.5pt 8pt; border-radius: 9pt; font-weight: 700; font-size: 8pt; white-space: nowrap; }
+.PASS { background: #dff5e3; color: #006c10; } .FAIL, .ERROR { background: #fde2e2; color: #b42324; }
+.sev { color: #fff; } .sev-Majeure, .sev-Bloquante { background: #dc3c3d; } .sev-Mineure { background: #f18a59; color: #111; } .sev-Triviale { background: #e7e7e7; color: #111; }
+.box { border: 1px solid #e6e6ea; border-radius: 9pt; padding: 10pt 12pt; margin: 8pt 0; break-inside: avoid; }
+.box.accent { border-left: 4pt solid #6a4ce2; background: #faf9ff; }
+.box.ok { border-left: 4pt solid #0aac23; background: #f5fcf6; } .box.ko { border-left: 4pt solid #dc3c3d; background: #fff6f6; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0 12pt; }
+.kpi { border: 1px solid #e6e6ea; border-radius: 9pt; padding: 8pt 10pt; }
+.kpi b { font-size: 18pt; display: block; } .kpi small { color: #666; font-size: 8pt; }
+.log { background: #0f1424; color: #d9def0; border-radius: 7pt; padding: 8pt 10pt; font-family: Consolas, monospace;
+       font-size: 7.5pt; white-space: pre-wrap; line-height: 1.45; }
+.log .p { color: #5fd47a; } .log .f { color: #ff8b8b; } .log .s { color: #8fd3ff; }
+.code { background: #fbfbfd; border: 1px solid #e6e6ea; border-radius: 7pt; padding: 8pt 10pt; font-family: Consolas, monospace;
+        font-size: 7.3pt; white-space: pre-wrap; line-height: 1.4; }
+.code .k { color: #6a4ce2; font-weight: 700; } .code .c { color: #888; } .code .s { color: #0b7a3e; }
+figure { margin: 6pt 0 12pt; break-inside: avoid; }
+figure img { width: 100%; border: 1px solid #d8d8e0; border-radius: 6pt; display: block; }
+figcaption { font-size: 8.5pt; color: #444; margin-top: 4pt; }
+figcaption b { color: #6a4ce2; }
+/* Fiche de cas (rapport manuel) */
+.fiche { border: 1.5px solid #ddd8f6; border-radius: 10pt; margin: 12pt 0; overflow: hidden; break-inside: avoid; }
+.fiche > header { background: #f1effc; padding: 7pt 12pt; display: flex; align-items: center; gap: 10pt; }
+.fiche > header .id { font-family: Consolas, monospace; font-weight: 800; color: #6a4ce2; }
+.fiche > header .t { font-weight: 700; flex: 1; }
+.fiche table { margin: 0; border: 0; } .fiche td, .fiche th { border-left: 0; border-right: 0; }
+.fiche th { width: 27%; background: #fff; color: #555; font-weight: 600; }
+.fiche figure { margin: 8pt 12pt 10pt; }
+/* Couverture */
+.cover { height: 263mm; display: flex; flex-direction: column; justify-content: space-between; background: #0f1424; color: #fff;
+         margin: -16mm -15mm 0; padding: 20mm 20mm 18mm; }
+.cover .brand { letter-spacing: .42em; font-weight: 800; font-size: 12pt; display: flex; align-items: center; gap: 10pt; }
+.cover .brand i { width: 15pt; height: 15pt; border-radius: 4pt; background: #6a4ce2; }
+.cover h1 { font-size: 31pt; line-height: 1.12; margin: 0 0 10pt; }
+.cover .eyebrow { color: #b6a9f5; text-transform: uppercase; letter-spacing: .18em; font-size: 9pt; font-weight: 700; }
+.cover .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20pt; }
+.cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 24pt; font-size: 9.5pt; color: #c9cfdf; flex: 1; }
+.cover .meta b { color: #fff; display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .12em; opacity: .65; }
+.cover .who div { padding: 5pt 0; border-bottom: 1px solid #ffffff22; font-size: 11pt; }
+.cover .who span { opacity: .6; font-size: 9pt; }
+.seal { display: flex; gap: 14pt; align-items: center; border: 1.5px solid #ddd8f6; border-radius: 10pt; padding: 10pt; break-inside: avoid; }
+.seal code { font-size: 7.5pt; word-break: break-all; }
+.sign { font-size: 8pt; color: #666; border-top: 1px solid #e6e6ea; margin-top: 16pt; padding-top: 6pt; }
+</style></head><body><section class="cover">
+      <div class="brand"><i></i>TESTORA</div>
+      <div><p class="eyebrow">Projet final · Test logiciel manuel et automatisé</p>
+        <h1>Rapport de test manuel</h1><p style="font-size:12pt;color:#c9cfdf;max-width:145mm">Pour chaque fonctionnalité : le plan de test, la fiche de chaque cas avec son résultat et sa capture, les anomalies trouvées, puis le bilan.</p></div>
+      <div class="who"><div>Lina Soussi <span>· Testeuse QA · Boutons radio &amp; cases à cocher</span></div><div>Yassmine Mouaddeb <span>· Testeuse QA · Listes déroulantes</span></div><div>Wassim Loussif <span>· Testeur QA · Alertes JavaScript</span></div></div>
+      <div class="row">
+        <div class="meta">
+          <div><b>Site testé</b>Rahul Shetty Automation Practice<br><span class="mono" style="color:#b6a9f5">https://rahulshettyacademy.com/AutomationPractice/</span></div>
+          <div><b>Date d'exécution</b>4 décembre 2026</div>
+          <div><b>Classe · Année</b>[Classe] · 2026-2027</div>
+          <div><b>Sceau de preuve</b><span class="mono" style="color:#b6a9f5">TST-8B86-C331-3C95</span></div>
+        </div>
+        <div style="width:118px;flex:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="118" height="118" font-family="Segoe UI, Arial"><circle cx="120.0" cy="120.0" r="118.0" fill="#0f1424"/><line x1="120.0" y1="45.6" x2="120.0" y2="21.2" stroke="hsl(250,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="127.3" y1="46.0" x2="130.4" y2="14.8" stroke="hsl(242,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="134.5" y1="47.0" x2="139.3" y2="23.1" stroke="hsl(230,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="141.6" y1="48.8" x2="147.3" y2="29.9" stroke="hsl(266,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="148.5" y1="51.3" x2="161.3" y2="20.2" stroke="hsl(274,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="155.1" y1="54.4" x2="161.2" y2="43.0" stroke="hsl(250,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="161.3" y1="58.1" x2="168.5" y2="47.4" stroke="hsl(242,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="167.2" y1="62.5" x2="172.5" y2="56.1" stroke="hsl(254,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="172.6" y1="67.4" x2="181.7" y2="58.3" stroke="hsl(246,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="177.5" y1="72.8" x2="203.5" y2="51.5" stroke="hsl(234,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="181.9" y1="78.7" x2="204.1" y2="63.8" stroke="hsl(238,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="185.6" y1="84.9" x2="201.0" y2="76.7" stroke="hsl(222,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="188.7" y1="91.5" x2="224.0" y2="76.9" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="191.2" y1="98.4" x2="230.0" y2="86.6" stroke="hsl(218,75%,73%)" stroke-width="2.4" stroke-linecap="round"/><line x1="193.0" y1="105.5" x2="228.2" y2="98.5" stroke="hsl(250,75%,71%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.0" y1="112.7" x2="218.3" y2="110.3" stroke="hsl(262,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.4" y1="120.0" x2="209.6" y2="120.0" stroke="hsl(254,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.0" y1="127.3" x2="202.3" y2="128.1" stroke="hsl(222,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="193.0" y1="134.5" x2="212.4" y2="138.4" stroke="hsl(230,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="191.2" y1="141.6" x2="199.1" y2="144.0" stroke="hsl(278,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="188.7" y1="148.5" x2="196.4" y2="151.6" stroke="hsl(274,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="185.6" y1="155.1" x2="209.2" y2="167.7" stroke="hsl(242,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="181.9" y1="161.3" x2="196.4" y2="171.1" stroke="hsl(250,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="177.5" y1="167.2" x2="198.2" y2="184.1" stroke="hsl(230,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="172.6" y1="172.6" x2="188.2" y2="188.2" stroke="hsl(230,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="167.2" y1="177.5" x2="191.4" y2="207.0" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="161.3" y1="181.9" x2="181.3" y2="211.7" stroke="hsl(270,75%,71%)" stroke-width="2.4" stroke-linecap="round"/><line x1="155.1" y1="185.6" x2="162.2" y2="199.0" stroke="hsl(222,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="148.5" y1="188.7" x2="157.8" y2="211.3" stroke="hsl(222,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="141.6" y1="191.2" x2="151.4" y2="223.3" stroke="hsl(254,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="134.5" y1="193.0" x2="137.9" y2="210.1" stroke="hsl(270,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="127.3" y1="194.0" x2="129.5" y2="216.0" stroke="hsl(266,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="120.0" y1="194.4" x2="120.0" y2="221.1" stroke="hsl(254,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="112.7" y1="194.0" x2="111.9" y2="202.3" stroke="hsl(250,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="105.5" y1="193.0" x2="98.0" y2="230.4" stroke="hsl(254,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="98.4" y1="191.2" x2="91.3" y2="214.5" stroke="hsl(234,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="91.5" y1="188.7" x2="84.8" y2="204.9" stroke="hsl(266,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="84.9" y1="185.6" x2="72.3" y2="209.2" stroke="hsl(250,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="78.7" y1="181.9" x2="63.8" y2="204.1" stroke="hsl(274,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="72.8" y1="177.5" x2="69.0" y2="182.2" stroke="hsl(238,75%,58%)" stroke-width="2.4" stroke-linecap="round"/><line x1="67.4" y1="172.6" x2="45.3" y2="194.7" stroke="hsl(254,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="62.5" y1="167.2" x2="50.7" y2="176.8" stroke="hsl(246,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="58.1" y1="161.3" x2="37.9" y2="174.9" stroke="hsl(266,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="54.4" y1="155.1" x2="43.0" y2="161.2" stroke="hsl(262,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="51.3" y1="148.5" x2="20.2" y2="161.3" stroke="hsl(266,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="48.8" y1="141.6" x2="18.9" y2="150.7" stroke="hsl(222,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="47.0" y1="134.5" x2="25.4" y2="138.8" stroke="hsl(254,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="46.0" y1="127.3" x2="21.7" y2="129.7" stroke="hsl(278,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="45.6" y1="120.0" x2="18.9" y2="120.0" stroke="hsl(234,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="46.0" y1="112.7" x2="26.3" y2="110.8" stroke="hsl(222,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="47.0" y1="105.5" x2="9.6" y2="98.0" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="48.8" y1="98.4" x2="40.9" y2="96.0" stroke="hsl(274,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="51.3" y1="91.5" x2="20.2" y2="78.7" stroke="hsl(250,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="54.4" y1="84.9" x2="39.0" y2="76.7" stroke="hsl(246,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="58.1" y1="78.7" x2="47.4" y2="71.5" stroke="hsl(274,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="62.5" y1="72.8" x2="57.8" y2="69.0" stroke="hsl(254,75%,58%)" stroke-width="2.4" stroke-linecap="round"/><line x1="67.4" y1="67.4" x2="48.5" y2="48.5" stroke="hsl(262,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="72.8" y1="62.5" x2="47.1" y2="31.2" stroke="hsl(230,75%,73%)" stroke-width="2.4" stroke-linecap="round"/><line x1="78.7" y1="58.1" x2="61.3" y2="32.1" stroke="hsl(246,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="84.9" y1="54.4" x2="74.5" y2="34.9" stroke="hsl(242,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="91.5" y1="51.3" x2="76.9" y2="16.0" stroke="hsl(266,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="98.4" y1="48.8" x2="91.3" y2="25.5" stroke="hsl(218,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="105.5" y1="47.0" x2="98.9" y2="14.1" stroke="hsl(262,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="112.7" y1="46.0" x2="110.8" y2="26.3" stroke="hsl(250,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><path d="M123.0,60.1 A60.0,60.0 0 0 1 141.6,64.0" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M147.1,66.5 A60.0,60.0 0 0 1 162.5,77.7" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M166.5,82.1 A60.0,60.0 0 0 1 176.1,98.6" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M177.9,104.3 A60.0,60.0 0 0 1 179.9,123.3" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M179.3,129.2 A60.0,60.0 0 0 1 173.4,147.4" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><path d="M170.4,152.6 A60.0,60.0 0 0 1 157.6,166.7" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M152.8,170.2 A60.0,60.0 0 0 1 135.4,178.0" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M129.5,179.2 A60.0,60.0 0 0 1 110.5,179.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M104.6,178.0 A60.0,60.0 0 0 1 87.2,170.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M82.4,166.7 A60.0,60.0 0 0 1 69.6,152.6" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><path d="M66.6,147.4 A60.0,60.0 0 0 1 60.7,129.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M60.1,123.3 A60.0,60.0 0 0 1 62.1,104.3" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M63.9,98.6 A60.0,60.0 0 0 1 73.5,82.1" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M77.5,77.7 A60.0,60.0 0 0 1 92.9,66.5" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M98.4,64.0 A60.0,60.0 0 0 1 117.0,60.1" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><text x="120.0" y="114.0" text-anchor="middle" fill="#b6a9f5" font-size="11" font-weight="700" letter-spacing="3">TESTORA</text><text x="120.0" y="130.0" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">8B86·C331</text><text x="120.0" y="144.0" text-anchor="middle" fill="#9aa3bd" font-size="8">3C95</text></svg></div>
+      </div></section><section class="page"><h2>Sommaire</h2><ol>
+      <li><b>Comment lire ce rapport</b></li><li><b>F1 · Boutons radio et cases à cocher</b> — Lina Soussi<br><span class='muted'>Plan de test · 5 fiches de cas · anomalies · bilan</span></li><li><b>F2 · Listes déroulantes</b> — Yassmine Mouaddeb<br><span class='muted'>Plan de test · 5 fiches de cas · anomalies · bilan</span></li><li><b>F3 · Alertes JavaScript</b> — Wassim Loussif<br><span class='muted'>Plan de test · 5 fiches de cas · anomalies · bilan</span></li><li><b>Synthèse générale des taux de réussite</b></li></ol>
+
+      <h2 style="margin-top:22pt">1. Comment lire ce rapport</h2>
+      <div class="box accent"><p><b>Notre méthode.</b> Chaque membre du groupe a choisi une fonctionnalité du site
+      <b>Rahul Shetty Automation Practice</b>. Pour cette fonctionnalité, il a d'abord écrit un <b>plan de test</b>
+      (ce qu'on veut vérifier, les risques, et quand on considère que c'est réussi). Ensuite il a écrit
+      <b>5 cas de test</b>, les a exécutés à la main dans Chrome, et a noté ce qu'il a vu.</p>
+      <p style="margin:0"><b>Environnement :</b> Windows 11 · Google Chrome 158 · écran 1366×900.</p></div>
+      <h4>Vocabulaire</h4>
+      <table>
+        <tr><th style="width:26%">Cas de test</th><td>Une vérification précise, avec des étapes à suivre et un résultat attendu.</td></tr>
+        <tr><th>Résultat attendu</th><td>Ce que le site <b>doit</b> afficher si tout fonctionne.</td></tr>
+        <tr><th>Résultat obtenu</th><td>Ce que le site a <b>réellement</b> affiché pendant notre test.</td></tr>
+        <tr><th><span class="badge PASS">✓ PASS</span></th><td>Réussi : le résultat obtenu est identique au résultat attendu.</td></tr>
+        <tr><th><span class="badge FAIL">✕ FAIL</span></th><td>Échoué : il y a une différence. Elle est décrite dans une fiche d'anomalie (BUG-…).</td></tr>
+        <tr><th>Priorité</th><td><b>Haute</b> : fonction principale · <b>Moyenne</b> : fonction secondaire · <b>Basse</b> : confort ou cas rare.</td></tr>
+        <tr><th>Sévérité d'une anomalie</th><td><span class="badge sev sev-Bloquante">Bloquante</span> rien ne marche · <span class="badge sev sev-Majeure">Majeure</span> fonction dégradée ·
+            <span class="badge sev sev-Mineure">Mineure</span> gênant mais contournable · <span class="badge sev sev-Triviale">Triviale</span> cosmétique.</td></tr>
+      </table>
+      <p class="muted">Les captures d'écran montrent l'état réel de la page observé pendant l'exécution ; l'élément testé
+      est encadré en violet et un bandeau rappelle le cas et le résultat.</p></section><section class="page">
+          <h2>2. F1 · Boutons radio et cases à cocher</h2>
+          <p>Responsable : <b>Lina Soussi</b> · Testeuse QA · Boutons radio &amp; cases à cocher</p>
+          <h3>2.1 Plan de test</h3>
+          <table>
+            <tr><th style="width:26%">Objectif</th><td>Vérifier que l&#x27;utilisateur peut choisir une seule option avec les boutons radio, plusieurs options avec les cases à cocher, et qu&#x27;un clic sur le texte d&#x27;une option fonctionne aussi.</td></tr>
+            <tr><th>Ce qui est testé</th><td>Bloc « Radio Button Example » (Radio1, Radio2, Radio3) et bloc « Checkbox Example » (Option1, Option2, Option3).</td></tr>
+            <tr><th>Critères de réussite</th><td>Tous les cas de priorité Haute réussissent et ce que l&#x27;on voit à l&#x27;écran correspond toujours à l&#x27;état réel de la case.</td></tr>
+          </table>
+          <h4>Risques et cas qui les couvrent</h4>
+          <table><tr><th>Risque</th><th class="c">Impact</th><th>Couvert par</th></tr><tr><td>Deux boutons radio restent choisis en même temps</td><td class='c'>Élevé</td><td class='nw mono'>TC-F1-02</td></tr><tr><td>Une case cochée ne se décoche plus</td><td class='c'>Moyen</td><td class='nw mono'>TC-F1-03</td></tr><tr><td>Le texte d&#x27;une option n&#x27;est pas relié à sa case (problème d&#x27;accessibilité)</td><td class='c'>Moyen</td><td class='nw mono'>TC-F1-05</td></tr></table>
+          <h4>Liste des cas de test</h4>
+          <table><tr><th>ID</th><th>Titre</th><th>Type</th><th class="c">Priorité</th></tr><tr><td class='nw mono'><b>TC-F1-01</b></td><td>Choisir un bouton radio</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F1-02</b></td><td>Un seul bouton radio à la fois</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F1-03</b></td><td>Cocher puis décocher une case</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F1-04</b></td><td>Cocher plusieurs cases</td><td>Fonctionnel</td><td class='c'>Moyenne</td></tr><tr><td class='nw mono'><b>TC-F1-05</b></td><td>Cocher une case en cliquant sur son texte</td><td>Accessibilité</td><td class='c'>Moyenne</td></tr></table>
+          <h3>2.2 Fiches des cas de test et résultats</h3><div class="fiche">
+              <header><span class="id">TC-F1-01</span><span class="t">Choisir un bouton radio</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Un clic sur un bouton radio le sélectionne, et lui seul.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>La page est ouverte. Aucun bouton radio n&#x27;est choisi.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Cliquer sur le bouton « Radio1 ».</li><li>Regarder les trois boutons radio.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Radio1</td></tr>
+                <tr><th>Résultat attendu</th><td>Radio1 est sélectionné. Radio2 et Radio3 ne le sont pas.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Radio1 est sélectionné. Radio2 et Radio3 ne sont pas sélectionnés.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-01_resultat.png"><figcaption><b>TC-F1-01</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F1-02</span><span class="t">Un seul bouton radio à la fois</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Choisir un autre bouton radio retire automatiquement le choix précédent.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>La page est ouverte.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Cliquer sur « Radio1 ».</li><li>Cliquer ensuite sur « Radio3 ».</li><li>Regarder les trois boutons radio.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Radio1 puis Radio3</td></tr>
+                <tr><th>Résultat attendu</th><td>Seul Radio3 est sélectionné. Radio1 n&#x27;est plus sélectionné.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Seul Radio3 est sélectionné. Radio1 a été désélectionné automatiquement.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-02_resultat.png"><figcaption><b>TC-F1-02</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F1-03</span><span class="t">Cocher puis décocher une case</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Une case à cocher change d&#x27;état à chaque clic.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>La case « Option1 » n&#x27;est pas cochée.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Cliquer sur la case « Option1 ».</li><li>Vérifier qu&#x27;elle est cochée.</li><li>Cliquer une deuxième fois sur « Option1 ».</li><li>Vérifier qu&#x27;elle n&#x27;est plus cochée.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Option1</td></tr>
+                <tr><th>Résultat attendu</th><td>La case est cochée après le 1er clic, puis décochée après le 2e clic.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>La case est cochée après le 1er clic, puis décochée après le 2e clic.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-03_resultat.png"><figcaption><b>TC-F1-03</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F1-04</span><span class="t">Cocher plusieurs cases</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Contrairement aux boutons radio, plusieurs cases peuvent être cochées ensemble.</td></tr>
+                <tr><th>Priorité · Type</th><td>Moyenne · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>Aucune case n&#x27;est cochée.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Cocher « Option1 ».</li><li>Cocher « Option2 ».</li><li>Cocher « Option3 ».</li><li>Regarder les trois cases.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Option1, Option2, Option3</td></tr>
+                <tr><th>Résultat attendu</th><td>Les trois cases sont cochées en même temps.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Les trois cases sont cochées en même temps.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-04_resultat.png"><figcaption><b>TC-F1-04</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F1-05</span><span class="t">Cocher une case en cliquant sur son texte</span><span class="badge FAIL">✕ FAIL</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Sur un site accessible, cliquer sur le mot « Option2 » coche la case (règle WCAG 1.3.1).</td></tr>
+                <tr><th>Priorité · Type</th><td>Moyenne · Accessibilité</td></tr>
+                <tr><th>Avant de commencer</th><td>La case « Option2 » n&#x27;est pas cochée.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Cliquer sur le mot « Option2 », à droite de la case (pas sur la case elle-même).</li><li>Regarder la case Option2.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Texte « Option2 »</td></tr>
+                <tr><th>Résultat attendu</th><td>La case Option2 devient cochée.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Rien ne se passe : la case reste vide. Dans le code de la page, le texte est relié à un identifiant « benz » qui n&#x27;existe pas (la case s&#x27;appelle « checkBoxOption2 »).</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge FAIL">✕ FAIL</span> — voir anomalie <b>BUG-F1-01</b></td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-05_resultat.png"><figcaption><b>TC-F1-05</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><h3>2.3 Anomalies trouvées sur F1</h3><div class="fiche" style="border-color:#f6caca"><header style="background:#fff1f1">
+              <span class="id" style="color:#b42324">BUG-F1-01</span><span class="t">Cliquer sur le texte d&#x27;une option ne coche pas la case</span><span class="badge sev sev-Majeure">Majeure</span></header>
+              <table>
+                <tr><th>Trouvée par</th><td>TC-F1-05</td></tr>
+                <tr><th>Comment la reproduire</th><td>1. Ouvrir la page. 2. Cliquer sur le mot « Option2 » (pas sur la case).</td></tr>
+                <tr><th>Résultat attendu</th><td>La case Option2 se coche.</td></tr>
+                <tr><th>Résultat obtenu</th><td>La case reste vide. Le texte est relié à l&#x27;identifiant « benz » alors que la case s&#x27;appelle « checkBoxOption2 ». Même problème pour Option1, Option3 et les trois boutons radio.</td></tr>
+                <tr><th>Conséquence</th><td>Accessibilité : un lecteur d&#x27;écran ne sait pas lire le nom de la case, et la zone cliquable se limite à un petit carré de 13 pixels.</td></tr>
+                <tr><th>Correction proposée</th><td>Écrire &lt;label for=&quot;checkBoxOption2&quot;&gt; (même nom que la case), ou retirer l&#x27;attribut for.</td></tr>
+                <tr><th>Correctif prouvé</th><td><span class="badge PASS">✓ PASS</span> Correction appliquée à une copie de la page par le Mutation Lab : <b>TC-F1-05</b> passe de FAIL à PASS.</td></tr>
+                <tr><th>Priorité · Statut</th><td>P2 · Ouverte</td></tr>
+              </table></div><h3>2.4 Bilan de F1</h3>
+          <div class="kpis"><div class="kpi"><small>Cas exécutés</small><b>5</b></div>
+            <div class="kpi"><small>Réussis</small><b>4</b></div>
+            <div class="kpi"><small>Échoués</small><b>1</b></div>
+            <div class="kpi"><small>Taux de réussite</small><b>80 %</b></div></div>
+          <div class="box ko">Tous les cas de priorité Haute de F1 sont réussis.
+            1 anomalie(s) ouverte(s) sur cette fonctionnalité.</div></section><section class="page">
+          <h2>3. F2 · Listes déroulantes</h2>
+          <p>Responsable : <b>Yassmine Mouaddeb</b> · Testeuse QA · Listes déroulantes</p>
+          <h3>3.1 Plan de test</h3>
+          <table>
+            <tr><th style="width:26%">Objectif</th><td>Vérifier que l&#x27;utilisateur peut choisir une valeur dans la liste simple, et que la liste des pays propose les bonnes suggestions au bon moment, en nombre raisonnable.</td></tr>
+            <tr><th>Ce qui est testé</th><td>Bloc « Dropdown Example » (liste simple) et bloc « Suggession Class Example » (champ pays avec suggestions).</td></tr>
+            <tr><th>Critères de réussite</th><td>La valeur choisie est toujours celle affichée et les règles prévues par la page (2 lettres minimum, 10 suggestions maximum) sont respectées.</td></tr>
+          </table>
+          <h4>Risques et cas qui les couvrent</h4>
+          <table><tr><th>Risque</th><th class="c">Impact</th><th>Couvert par</th></tr><tr><td>La valeur choisie n&#x27;est pas gardée</td><td class='c'>Élevé</td><td class='nw mono'>TC-F2-01, TC-F2-03</td></tr><tr><td>Des suggestions apparaissent trop tôt</td><td class='c'>Faible</td><td class='nw mono'>TC-F2-04</td></tr><tr><td>La liste de suggestions est beaucoup trop longue</td><td class='c'>Moyen</td><td class='nw mono'>TC-F2-05</td></tr></table>
+          <h4>Liste des cas de test</h4>
+          <table><tr><th>ID</th><th>Titre</th><th>Type</th><th class="c">Priorité</th></tr><tr><td class='nw mono'><b>TC-F2-01</b></td><td>Choisir une option dans la liste simple</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F2-02</b></td><td>Contenu de la liste simple</td><td>Contenu</td><td class='c'>Moyenne</td></tr><tr><td class='nw mono'><b>TC-F2-03</b></td><td>Choisir un pays avec les suggestions</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F2-04</b></td><td>Pas de suggestion avec une seule lettre</td><td>Valeur limite</td><td class='c'>Basse</td></tr><tr><td class='nw mono'><b>TC-F2-05</b></td><td>10 suggestions au maximum</td><td>Valeur limite</td><td class='c'>Moyenne</td></tr></table>
+          <h3>3.2 Fiches des cas de test et résultats</h3><div class="fiche">
+              <header><span class="id">TC-F2-01</span><span class="t">Choisir une option dans la liste simple</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>La valeur choisie dans la liste est bien retenue.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>La liste affiche « Select ».</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Ouvrir la liste « Dropdown Example ».</li><li>Choisir « Option2 ».</li><li>Regarder la valeur affichée.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Option2</td></tr>
+                <tr><th>Résultat attendu</th><td>La liste affiche « Option2 ».</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>La liste affiche « Option2 ».</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F2/TC-F2-01_resultat.png"><figcaption><b>TC-F2-01</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F2-02</span><span class="t">Contenu de la liste simple</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>La liste propose exactement les bons choix, dans le bon ordre.</td></tr>
+                <tr><th>Priorité · Type</th><td>Moyenne · Contenu</td></tr>
+                <tr><th>Avant de commencer</th><td>La page est ouverte.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Ouvrir la liste « Dropdown Example ».</li><li>Lire toutes les options proposées.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>—</td></tr>
+                <tr><th>Résultat attendu</th><td>4 options dans cet ordre : Select, Option1, Option2, Option3.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>4 options dans cet ordre : Select, Option1, Option2, Option3.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F2/TC-F2-02_resultat.png"><figcaption><b>TC-F2-02</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F2-03</span><span class="t">Choisir un pays avec les suggestions</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>En tapant le début d&#x27;un pays, on peut le choisir dans les suggestions.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ pays est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper « Tun » dans le champ pays.</li><li>Attendre les suggestions.</li><li>Cliquer sur « Tunisia ».</li><li>Regarder le contenu du champ.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Tun → Tunisia</td></tr>
+                <tr><th>Résultat attendu</th><td>Le champ contient « Tunisia ».</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>« Tunisia » est proposé ; après le clic, le champ contient « Tunisia ».</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F2/TC-F2-03_resultat.png"><figcaption><b>TC-F2-03</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F2-04</span><span class="t">Pas de suggestion avec une seule lettre</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>La page est réglée pour ne rien proposer avant 2 lettres (minLength = 2).</td></tr>
+                <tr><th>Priorité · Type</th><td>Basse · Valeur limite</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ pays est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper une seule lettre : « a ».</li><li>Attendre environ 1 seconde.</li><li>Regarder sous le champ.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>a</td></tr>
+                <tr><th>Résultat attendu</th><td>Aucune suggestion n&#x27;apparaît.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Aucune suggestion n&#x27;apparaît.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F2/TC-F2-04_resultat.png"><figcaption><b>TC-F2-04</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F2-05</span><span class="t">10 suggestions au maximum</span><span class="badge FAIL">✕ FAIL</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Le code de la page demande d&#x27;afficher au plus 10 suggestions (maxResults: 10).</td></tr>
+                <tr><th>Priorité · Type</th><td>Moyenne · Valeur limite</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ pays est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper « an » dans le champ pays.</li><li>Compter les suggestions affichées.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>an</td></tr>
+                <tr><th>Résultat attendu</th><td>10 suggestions au maximum.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>86 pays sont affichés. Le réglage « maxResults » n&#x27;existe pas dans la bibliothèque jQuery UI utilisée, il est donc ignoré.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge FAIL">✕ FAIL</span> — voir anomalie <b>BUG-F2-01</b></td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F2/TC-F2-05_resultat.png"><figcaption><b>TC-F2-05</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="box accent"><b>Test exploratoire (sans script) · Qualité des noms de pays</b><br>En parcourant la liste des 86 suggestions, on lit « Bosnia and Herzegowina » (faute : Herzegovina) et des pays qui n&#x27;existent plus : « Yugoslavia », « Netherlands Antilles », « East Timor ».
+              → anomalie <b>BUG-F2-02</b></div><h3>3.3 Anomalies trouvées sur F2</h3><div class="fiche" style="border-color:#f6caca"><header style="background:#fff1f1">
+              <span class="id" style="color:#b42324">BUG-F2-01</span><span class="t">La liste des pays affiche 86 suggestions au lieu de 10 maximum</span><span class="badge sev sev-Mineure">Mineure</span></header>
+              <table>
+                <tr><th>Trouvée par</th><td>TC-F2-05</td></tr>
+                <tr><th>Comment la reproduire</th><td>1. Ouvrir la page. 2. Taper « an » dans le champ pays.</td></tr>
+                <tr><th>Résultat attendu</th><td>10 suggestions au maximum, comme prévu dans le code de la page.</td></tr>
+                <tr><th>Résultat obtenu</th><td>86 suggestions sont affichées.</td></tr>
+                <tr><th>Conséquence</th><td>Liste très longue qui recouvre la page ; difficile à utiliser, surtout sur téléphone.</td></tr>
+                <tr><th>Correction proposée</th><td>Couper la liste à 10 résultats dans la fonction « source » de l&#x27;auto-complétion.</td></tr>
+                <tr><th>Correctif prouvé</th><td><span class="badge PASS">✓ PASS</span> Correction appliquée à une copie de la page par le Mutation Lab : <b>TC-F2-05</b> passe de FAIL à PASS.</td></tr>
+                <tr><th>Priorité · Statut</th><td>P3 · Ouverte</td></tr>
+              </table></div><div class="fiche" style="border-color:#f6caca"><header style="background:#fff1f1">
+              <span class="id" style="color:#b42324">BUG-F2-02</span><span class="t">Noms de pays mal écrits ou qui n&#x27;existent plus</span><span class="badge sev sev-Mineure">Mineure</span></header>
+              <table>
+                <tr><th>Trouvée par</th><td>Test exploratoire</td></tr>
+                <tr><th>Comment la reproduire</th><td>1. Taper « Bosn » puis « Yugo » dans le champ pays.</td></tr>
+                <tr><th>Résultat attendu</th><td>« Bosnia and Herzegovina » et uniquement des pays actuels.</td></tr>
+                <tr><th>Résultat obtenu</th><td>« Bosnia and Herzegowina » (faute), et « Yugoslavia », « Netherlands Antilles », « East Timor » sont proposés.</td></tr>
+                <tr><th>Conséquence</th><td>L&#x27;utilisateur peut choisir un pays invalide.</td></tr>
+                <tr><th>Correction proposée</th><td>Remplacer la liste par la liste officielle ISO 3166-1.</td></tr>
+                
+                <tr><th>Priorité · Statut</th><td>P4 · Ouverte</td></tr>
+              </table></div><h3>3.4 Bilan de F2</h3>
+          <div class="kpis"><div class="kpi"><small>Cas exécutés</small><b>5</b></div>
+            <div class="kpi"><small>Réussis</small><b>4</b></div>
+            <div class="kpi"><small>Échoués</small><b>1</b></div>
+            <div class="kpi"><small>Taux de réussite</small><b>80 %</b></div></div>
+          <div class="box ko">Tous les cas de priorité Haute de F2 sont réussis.
+            2 anomalie(s) ouverte(s) sur cette fonctionnalité.</div></section><section class="page">
+          <h2>4. F3 · Alertes JavaScript</h2>
+          <p>Responsable : <b>Wassim Loussif</b> · Testeur QA · Alertes JavaScript</p>
+          <h3>4.1 Plan de test</h3>
+          <table>
+            <tr><th style="width:26%">Objectif</th><td>Vérifier que les fenêtres « Alert » et « Confirm » affichent le bon message avec le nom saisi, qu&#x27;on peut les accepter ou les annuler, et que la page réagit correctement quand le nom est vide.</td></tr>
+            <tr><th>Ce qui est testé</th><td>Bloc « Switch To Alert Example » : champ « Enter Your Name », boutons « Alert » et « Confirm ».</td></tr>
+            <tr><th>Critères de réussite</th><td>Les messages correspondent mot pour mot au texte prévu, aucune fenêtre ne reste ouverte et le champ est vidé après usage.</td></tr>
+          </table>
+          <h4>Risques et cas qui les couvrent</h4>
+          <table><tr><th>Risque</th><th class="c">Impact</th><th>Couvert par</th></tr><tr><td>Le message affiché est faux ou ne contient pas le nom</td><td class='c'>Moyen</td><td class='nw mono'>TC-F3-01, TC-F3-02</td></tr><tr><td>La page reste bloquée après « Annuler »</td><td class='c'>Élevé</td><td class='nw mono'>TC-F3-03</td></tr><tr><td>Aucun contrôle quand le nom est vide</td><td class='c'>Faible</td><td class='nw mono'>TC-F3-05</td></tr></table>
+          <h4>Liste des cas de test</h4>
+          <table><tr><th>ID</th><th>Titre</th><th>Type</th><th class="c">Priorité</th></tr><tr><td class='nw mono'><b>TC-F3-01</b></td><td>Alerte avec le nom saisi</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F3-02</b></td><td>Confirmer avec OK</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F3-03</b></td><td>Annuler la confirmation</td><td>Fonctionnel</td><td class='c'>Haute</td></tr><tr><td class='nw mono'><b>TC-F3-04</b></td><td>Le champ se vide après l&#x27;alerte</td><td>Fonctionnel</td><td class='c'>Moyenne</td></tr><tr><td class='nw mono'><b>TC-F3-05</b></td><td>Alerte sans nom</td><td>Cas négatif</td><td class='c'>Basse</td></tr></table>
+          <h3>4.2 Fiches des cas de test et résultats</h3><div class="fiche">
+              <header><span class="id">TC-F3-01</span><span class="t">Alerte avec le nom saisi</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>L&#x27;alerte salue l&#x27;utilisateur avec le nom qu&#x27;il a tapé.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ nom est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper « TESTORA » dans « Enter Your Name ».</li><li>Cliquer sur « Alert ».</li><li>Lire le message.</li><li>Cliquer sur OK.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>TESTORA</td></tr>
+                <tr><th>Résultat attendu</th><td>Message : « Hello TESTORA, share this practice page and share your knowledge ».</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Le message affiché est exactement celui attendu.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F3/TC-F3-01_resultat.png"><figcaption><b>TC-F3-01</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F3-02</span><span class="t">Confirmer avec OK</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>La fenêtre de confirmation affiche le nom et se ferme avec OK.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ nom est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper « QA Team ».</li><li>Cliquer sur « Confirm ».</li><li>Lire le message.</li><li>Cliquer sur OK.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>QA Team</td></tr>
+                <tr><th>Résultat attendu</th><td>Message : « Hello QA Team, Are you sure you want to confirm? », puis la fenêtre se ferme.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Le message est exact et la fenêtre se ferme après OK.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F3/TC-F3-02_resultat.png"><figcaption><b>TC-F3-02</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F3-03</span><span class="t">Annuler la confirmation</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Après « Annuler », la fenêtre se ferme et la page fonctionne toujours.</td></tr>
+                <tr><th>Priorité · Type</th><td>Haute · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ nom est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper « Cancel Case ».</li><li>Cliquer sur « Confirm ».</li><li>Cliquer sur Annuler.</li><li>Cliquer sur le bouton radio « Radio2 » pour vérifier que la page répond.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Cancel Case</td></tr>
+                <tr><th>Résultat attendu</th><td>La fenêtre se ferme et Radio2 peut être sélectionné.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>La fenêtre se ferme et Radio2 est bien sélectionné.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F3/TC-F3-03_resultat.png"><figcaption><b>TC-F3-03</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F3-04</span><span class="t">Le champ se vide après l&#x27;alerte</span><span class="badge PASS">✓ PASS</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Après l&#x27;alerte, le champ nom est remis à zéro pour une nouvelle saisie.</td></tr>
+                <tr><th>Priorité · Type</th><td>Moyenne · Fonctionnel</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ nom est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Taper « Reset ».</li><li>Cliquer sur « Alert » puis sur OK.</li><li>Regarder le champ nom.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>Reset</td></tr>
+                <tr><th>Résultat attendu</th><td>Le champ nom est vide.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>Le champ nom est vide.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge PASS">✓ PASS</span> — conforme</td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F3/TC-F3-04_resultat.png"><figcaption><b>TC-F3-04</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><div class="fiche">
+              <header><span class="id">TC-F3-05</span><span class="t">Alerte sans nom</span><span class="badge FAIL">✕ FAIL</span></header>
+              <table>
+                <tr><th>Ce que l'on vérifie</th><td>Si l&#x27;utilisateur n&#x27;a rien tapé, la page doit le prévenir au lieu d&#x27;afficher un message incomplet.</td></tr>
+                <tr><th>Priorité · Type</th><td>Basse · Cas négatif</td></tr>
+                <tr><th>Avant de commencer</th><td>Le champ nom est vide.</td></tr>
+                <tr><th>Étapes</th><td><ol><li>Laisser le champ nom vide.</li><li>Cliquer sur « Alert ».</li><li>Lire le message.</li></ol></td></tr>
+                <tr><th>Données utilisées</th><td>(champ vide)</td></tr>
+                <tr><th>Résultat attendu</th><td>Un message demande de saisir un nom.</td></tr>
+                <tr><th>Résultat obtenu</th><td><b>L&#x27;alerte affiche « Hello , share this practice page and share your knowledge » : le nom manque et il y a un espace avant la virgule. Aucune vérification n&#x27;est faite.</b></td></tr>
+                <tr><th>Verdict</th><td><span class="badge FAIL">✕ FAIL</span> — voir anomalie <b>BUG-F3-01</b></td></tr>
+              </table>
+              <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F3/TC-F3-05_resultat.png"><figcaption><b>TC-F3-05</b> · état de la page observé à la fin du test</figcaption></figure>
+            </div><h3>4.3 Anomalies trouvées sur F3</h3><div class="fiche" style="border-color:#f6caca"><header style="background:#fff1f1">
+              <span class="id" style="color:#b42324">BUG-F3-01</span><span class="t">L&#x27;alerte s&#x27;affiche même quand le nom est vide</span><span class="badge sev sev-Mineure">Mineure</span></header>
+              <table>
+                <tr><th>Trouvée par</th><td>TC-F3-05</td></tr>
+                <tr><th>Comment la reproduire</th><td>1. Laisser « Enter Your Name » vide. 2. Cliquer sur « Alert ».</td></tr>
+                <tr><th>Résultat attendu</th><td>Un message demande de saisir un nom.</td></tr>
+                <tr><th>Résultat obtenu</th><td>« Hello , share this practice page and share your knowledge ».</td></tr>
+                <tr><th>Conséquence</th><td>Message incorrect affiché à l&#x27;utilisateur ; aucune vérification de la saisie.</td></tr>
+                <tr><th>Correction proposée</th><td>Vérifier que le nom n&#x27;est pas vide (value.trim()) avant d&#x27;afficher l&#x27;alerte.</td></tr>
+                <tr><th>Correctif prouvé</th><td><span class="badge PASS">✓ PASS</span> Correction appliquée à une copie de la page par le Mutation Lab : <b>TC-F3-05</b> passe de FAIL à PASS.</td></tr>
+                <tr><th>Priorité · Statut</th><td>P3 · Ouverte</td></tr>
+              </table></div><h3>4.4 Bilan de F3</h3>
+          <div class="kpis"><div class="kpi"><small>Cas exécutés</small><b>5</b></div>
+            <div class="kpi"><small>Réussis</small><b>4</b></div>
+            <div class="kpi"><small>Échoués</small><b>1</b></div>
+            <div class="kpi"><small>Taux de réussite</small><b>80 %</b></div></div>
+          <div class="box ko">Tous les cas de priorité Haute de F3 sont réussis.
+            1 anomalie(s) ouverte(s) sur cette fonctionnalité.</div></section><section class="page"><h2>5. Synthèse générale des taux de réussite</h2>
+      <div class="kpis"><div class="kpi"><small>Cas exécutés</small><b>15</b></div>
+        <div class="kpi"><small>Réussite globale</small><b>80 %</b></div>
+        <div class="kpi"><small>Cas de priorité Haute</small><b>100 %</b></div>
+        <div class="kpi"><small>Anomalies</small><b>4</b></div></div>
+      <table><tr><th>Fonctionnalité</th><th>Responsable</th><th class="n">Cas</th><th class="n">Réussis</th><th class="n">Échoués</th>
+        <th class="n">Taux</th><th class="n">Anomalies</th></tr><tr><td><b>F1</b> Boutons radio et cases à cocher</td><td>Lina Soussi</td><td class="n">5</td>
+        <td class="n">4</td><td class="n">1</td>
+        <td class="n"><b>80 %</b></td><td class="n">1</td></tr><tr><td><b>F2</b> Listes déroulantes</td><td>Yassmine Mouaddeb</td><td class="n">5</td>
+        <td class="n">4</td><td class="n">1</td>
+        <td class="n"><b>80 %</b></td><td class="n">2</td></tr><tr><td><b>F3</b> Alertes JavaScript</td><td>Wassim Loussif</td><td class="n">5</td>
+        <td class="n">4</td><td class="n">1</td>
+        <td class="n"><b>80 %</b></td><td class="n">1</td></tr>
+        <tr><td colspan="2"><b>Total</b></td><td class="n"><b>15</b></td><td class="n"><b>12</b></td>
+        <td class="n"><b>3</b></td><td class="n"><b>80 %</b></td><td class="n"><b>4</b></td></tr></table>
+      <p class="muted" style="font-size:8.5pt"><span style="color:#257de0">■</span> Manuel &nbsp; <span style="color:#f47230">■</span> Automatisé</p><svg viewBox="0 0 640 200" width="100%" font-family="Segoe UI" font-size="10"><line x1="34" x2="632" y1="168.0" y2="168.0" stroke="#e7e7e7"/><text x="29" y="171.0" text-anchor="end" fill="#666">0</text><line x1="34" x2="632" y1="128.5" y2="128.5" stroke="#e7e7e7"/><text x="29" y="131.5" text-anchor="end" fill="#666">25</text><line x1="34" x2="632" y1="89.0" y2="89.0" stroke="#e7e7e7"/><text x="29" y="92.0" text-anchor="end" fill="#666">50</text><line x1="34" x2="632" y1="49.5" y2="49.5" stroke="#e7e7e7"/><text x="29" y="52.5" text-anchor="end" fill="#666">75</text><line x1="34" x2="632" y1="10.0" y2="10.0" stroke="#e7e7e7"/><text x="29" y="13.0" text-anchor="end" fill="#666">100</text><path d="M88.66666666666669,168.0V45.599999999999994q0,-4 4,-4h36q4,0 4,4V168.0Z" fill="#257de0"/><text x="110.66666666666669" y="37.599999999999994" text-anchor="middle" font-size="9">80 %</text><path d="M134.66666666666669,168.0V45.599999999999994q0,-4 4,-4h36q4,0 4,4V168.0Z" fill="#f47230"/><text x="156.66666666666669" y="37.599999999999994" text-anchor="middle" font-size="9">80 %</text><text x="133.66666666666669" y="182" text-anchor="middle" font-weight="600">F1 · Lina Soussi</text><text x="133.66666666666669" y="194" text-anchor="middle" fill="#666" font-size="8.5">Boutons radio et cases à cocher</text><path d="M288.0,168.0V45.599999999999994q0,-4 4,-4h36q4,0 4,4V168.0Z" fill="#257de0"/><text x="310.0" y="37.599999999999994" text-anchor="middle" font-size="9">80 %</text><path d="M334.0,168.0V45.599999999999994q0,-4 4,-4h36q4,0 4,4V168.0Z" fill="#f47230"/><text x="356.0" y="37.599999999999994" text-anchor="middle" font-size="9">80 %</text><text x="333.0" y="182" text-anchor="middle" font-weight="600">F2 · Yassmine Mouaddeb</text><text x="333.0" y="194" text-anchor="middle" fill="#666" font-size="8.5">Listes déroulantes</text><path d="M487.33333333333337,168.0V45.599999999999994q0,-4 4,-4h36q4,0 4,4V168.0Z" fill="#257de0"/><text x="509.33333333333337" y="37.599999999999994" text-anchor="middle" font-size="9">80 %</text><path d="M533.3333333333334,168.0V45.599999999999994q0,-4 4,-4h36q4,0 4,4V168.0Z" fill="#f47230"/><text x="555.3333333333334" y="37.599999999999994" text-anchor="middle" font-size="9">80 %</text><text x="532.3333333333334" y="182" text-anchor="middle" font-weight="600">F3 · Wassim Loussif</text><text x="532.3333333333334" y="194" text-anchor="middle" fill="#666" font-size="8.5">Alertes JavaScript</text></svg>
+      <div class="box accent"><b>Ce qu'il faut retenir.</b> Les fonctions principales du site marchent : tous les cas
+      de priorité Haute sont réussis. Les 3 échecs viennent de détails qu'un test rapide ne voit pas :
+      accessibilité (clic sur le texte d'une option), réglage ignoré (nombre de suggestions) et absence de contrôle
+      de saisie (nom vide). Une anomalie supplémentaire a été trouvée en explorant librement la liste des pays.</div>
+      <div class="seal"><div style="flex:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="120" height="120" font-family="Segoe UI, Arial"><circle cx="120.0" cy="120.0" r="118.0" fill="#0f1424"/><line x1="120.0" y1="45.6" x2="120.0" y2="21.2" stroke="hsl(250,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="127.3" y1="46.0" x2="130.4" y2="14.8" stroke="hsl(242,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="134.5" y1="47.0" x2="139.3" y2="23.1" stroke="hsl(230,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="141.6" y1="48.8" x2="147.3" y2="29.9" stroke="hsl(266,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="148.5" y1="51.3" x2="161.3" y2="20.2" stroke="hsl(274,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="155.1" y1="54.4" x2="161.2" y2="43.0" stroke="hsl(250,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="161.3" y1="58.1" x2="168.5" y2="47.4" stroke="hsl(242,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="167.2" y1="62.5" x2="172.5" y2="56.1" stroke="hsl(254,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="172.6" y1="67.4" x2="181.7" y2="58.3" stroke="hsl(246,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="177.5" y1="72.8" x2="203.5" y2="51.5" stroke="hsl(234,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="181.9" y1="78.7" x2="204.1" y2="63.8" stroke="hsl(238,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="185.6" y1="84.9" x2="201.0" y2="76.7" stroke="hsl(222,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="188.7" y1="91.5" x2="224.0" y2="76.9" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="191.2" y1="98.4" x2="230.0" y2="86.6" stroke="hsl(218,75%,73%)" stroke-width="2.4" stroke-linecap="round"/><line x1="193.0" y1="105.5" x2="228.2" y2="98.5" stroke="hsl(250,75%,71%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.0" y1="112.7" x2="218.3" y2="110.3" stroke="hsl(262,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.4" y1="120.0" x2="209.6" y2="120.0" stroke="hsl(254,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.0" y1="127.3" x2="202.3" y2="128.1" stroke="hsl(222,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="193.0" y1="134.5" x2="212.4" y2="138.4" stroke="hsl(230,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="191.2" y1="141.6" x2="199.1" y2="144.0" stroke="hsl(278,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="188.7" y1="148.5" x2="196.4" y2="151.6" stroke="hsl(274,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="185.6" y1="155.1" x2="209.2" y2="167.7" stroke="hsl(242,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="181.9" y1="161.3" x2="196.4" y2="171.1" stroke="hsl(250,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="177.5" y1="167.2" x2="198.2" y2="184.1" stroke="hsl(230,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="172.6" y1="172.6" x2="188.2" y2="188.2" stroke="hsl(230,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="167.2" y1="177.5" x2="191.4" y2="207.0" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="161.3" y1="181.9" x2="181.3" y2="211.7" stroke="hsl(270,75%,71%)" stroke-width="2.4" stroke-linecap="round"/><line x1="155.1" y1="185.6" x2="162.2" y2="199.0" stroke="hsl(222,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="148.5" y1="188.7" x2="157.8" y2="211.3" stroke="hsl(222,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="141.6" y1="191.2" x2="151.4" y2="223.3" stroke="hsl(254,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="134.5" y1="193.0" x2="137.9" y2="210.1" stroke="hsl(270,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="127.3" y1="194.0" x2="129.5" y2="216.0" stroke="hsl(266,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="120.0" y1="194.4" x2="120.0" y2="221.1" stroke="hsl(254,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="112.7" y1="194.0" x2="111.9" y2="202.3" stroke="hsl(250,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="105.5" y1="193.0" x2="98.0" y2="230.4" stroke="hsl(254,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="98.4" y1="191.2" x2="91.3" y2="214.5" stroke="hsl(234,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="91.5" y1="188.7" x2="84.8" y2="204.9" stroke="hsl(266,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="84.9" y1="185.6" x2="72.3" y2="209.2" stroke="hsl(250,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="78.7" y1="181.9" x2="63.8" y2="204.1" stroke="hsl(274,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="72.8" y1="177.5" x2="69.0" y2="182.2" stroke="hsl(238,75%,58%)" stroke-width="2.4" stroke-linecap="round"/><line x1="67.4" y1="172.6" x2="45.3" y2="194.7" stroke="hsl(254,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="62.5" y1="167.2" x2="50.7" y2="176.8" stroke="hsl(246,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="58.1" y1="161.3" x2="37.9" y2="174.9" stroke="hsl(266,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="54.4" y1="155.1" x2="43.0" y2="161.2" stroke="hsl(262,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="51.3" y1="148.5" x2="20.2" y2="161.3" stroke="hsl(266,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="48.8" y1="141.6" x2="18.9" y2="150.7" stroke="hsl(222,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="47.0" y1="134.5" x2="25.4" y2="138.8" stroke="hsl(254,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="46.0" y1="127.3" x2="21.7" y2="129.7" stroke="hsl(278,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="45.6" y1="120.0" x2="18.9" y2="120.0" stroke="hsl(234,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="46.0" y1="112.7" x2="26.3" y2="110.8" stroke="hsl(222,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="47.0" y1="105.5" x2="9.6" y2="98.0" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="48.8" y1="98.4" x2="40.9" y2="96.0" stroke="hsl(274,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="51.3" y1="91.5" x2="20.2" y2="78.7" stroke="hsl(250,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="54.4" y1="84.9" x2="39.0" y2="76.7" stroke="hsl(246,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="58.1" y1="78.7" x2="47.4" y2="71.5" stroke="hsl(274,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="62.5" y1="72.8" x2="57.8" y2="69.0" stroke="hsl(254,75%,58%)" stroke-width="2.4" stroke-linecap="round"/><line x1="67.4" y1="67.4" x2="48.5" y2="48.5" stroke="hsl(262,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="72.8" y1="62.5" x2="47.1" y2="31.2" stroke="hsl(230,75%,73%)" stroke-width="2.4" stroke-linecap="round"/><line x1="78.7" y1="58.1" x2="61.3" y2="32.1" stroke="hsl(246,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="84.9" y1="54.4" x2="74.5" y2="34.9" stroke="hsl(242,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="91.5" y1="51.3" x2="76.9" y2="16.0" stroke="hsl(266,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="98.4" y1="48.8" x2="91.3" y2="25.5" stroke="hsl(218,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="105.5" y1="47.0" x2="98.9" y2="14.1" stroke="hsl(262,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="112.7" y1="46.0" x2="110.8" y2="26.3" stroke="hsl(250,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><path d="M123.0,60.1 A60.0,60.0 0 0 1 141.6,64.0" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M147.1,66.5 A60.0,60.0 0 0 1 162.5,77.7" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M166.5,82.1 A60.0,60.0 0 0 1 176.1,98.6" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M177.9,104.3 A60.0,60.0 0 0 1 179.9,123.3" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M179.3,129.2 A60.0,60.0 0 0 1 173.4,147.4" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><path d="M170.4,152.6 A60.0,60.0 0 0 1 157.6,166.7" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M152.8,170.2 A60.0,60.0 0 0 1 135.4,178.0" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M129.5,179.2 A60.0,60.0 0 0 1 110.5,179.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M104.6,178.0 A60.0,60.0 0 0 1 87.2,170.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M82.4,166.7 A60.0,60.0 0 0 1 69.6,152.6" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><path d="M66.6,147.4 A60.0,60.0 0 0 1 60.7,129.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M60.1,123.3 A60.0,60.0 0 0 1 62.1,104.3" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M63.9,98.6 A60.0,60.0 0 0 1 73.5,82.1" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M77.5,77.7 A60.0,60.0 0 0 1 92.9,66.5" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M98.4,64.0 A60.0,60.0 0 0 1 117.0,60.1" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><text x="120.0" y="114.0" text-anchor="middle" fill="#b6a9f5" font-size="11" font-weight="700" letter-spacing="3">TESTORA</text><text x="120.0" y="130.0" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">8B86·C331</text><text x="120.0" y="144.0" text-anchor="middle" fill="#9aa3bd" font-size="8">3C95</text></svg></div>
+      <div><b>Sceau de preuve TESTORA : TST-8B86-C331-3C95</b><br>
+      Empreinte SHA-256 de 56 fichiers de preuve (catalogue, résultats, captures) :<br><code>8b86c3313c95efd8416119597ed48c5791e85990b483cb7896e1c5309fb7e8c6</code><br>
+      <span class="muted">Vérification : <code>python 04_Valeur_Ajoutee_TESTORA/quality_engine/verifier_sceau.py</code>.
+      Si une capture ou un résultat est modifié après coup, le sceau devient invalide.</span></div></div><p class="sign">Document généré automatiquement par TESTORA Automatic Reports le 4 décembre 2026, à partir des résultats réels d'exécution (chrome 158.0.8127.37 · Selenium 4.54.0 · Python 3.13.14). Sceau TST-8B86-C331-3C95.</p></section></body></html>

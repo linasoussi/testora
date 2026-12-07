@@ -1,0 +1,6 @@
+{
+  "python.analysis.extraPaths": ["./02_Livrable_Automatisation"],
+  "python.terminal.executeInFileDir": true,
+  "files.exclude": { "**/__pycache__": true },
+  "editor.rulers": [100]
+}

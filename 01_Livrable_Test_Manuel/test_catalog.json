@@ -1,0 +1,257 @@
+{
+  "_comment": "Source unique du test manuel TESTORA. Les scripts Selenium reprennent exactement les mêmes identifiants TC-Fx-yy.",
+  "execution": {
+    "date": "2026-12-04",
+    "environment": "Windows 11 · Google Chrome 158 · écran 1366×900",
+    "build": "Page publique AutomationPractice, version en ligne le 4 décembre 2026"
+  },
+  "features": [
+    {
+      "id": "F1",
+      "member": "E1",
+      "name": "Boutons radio et cases à cocher",
+      "objective": "Vérifier que l'utilisateur peut choisir une seule option avec les boutons radio, plusieurs options avec les cases à cocher, et qu'un clic sur le texte d'une option fonctionne aussi.",
+      "scope": "Bloc « Radio Button Example » (Radio1, Radio2, Radio3) et bloc « Checkbox Example » (Option1, Option2, Option3).",
+      "risks": [
+        { "risk": "Deux boutons radio restent choisis en même temps", "impact": "Élevé", "mitigation": "TC-F1-02" },
+        { "risk": "Une case cochée ne se décoche plus", "impact": "Moyen", "mitigation": "TC-F1-03" },
+        { "risk": "Le texte d'une option n'est pas relié à sa case (problème d'accessibilité)", "impact": "Moyen", "mitigation": "TC-F1-05" }
+      ],
+      "success_criteria": "Tous les cas de priorité Haute réussissent et ce que l'on voit à l'écran correspond toujours à l'état réel de la case.",
+      "cases": [
+        {
+          "id": "TC-F1-01", "title": "Choisir un bouton radio", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "Un clic sur un bouton radio le sélectionne, et lui seul.",
+          "preconditions": "La page est ouverte. Aucun bouton radio n'est choisi.",
+          "steps": ["Cliquer sur le bouton « Radio1 ».", "Regarder les trois boutons radio."],
+          "data": "Radio1",
+          "expected": "Radio1 est sélectionné. Radio2 et Radio3 ne le sont pas.",
+          "actual": "Radio1 est sélectionné. Radio2 et Radio3 ne sont pas sélectionnés.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F1-02", "title": "Un seul bouton radio à la fois", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "Choisir un autre bouton radio retire automatiquement le choix précédent.",
+          "preconditions": "La page est ouverte.",
+          "steps": ["Cliquer sur « Radio1 ».", "Cliquer ensuite sur « Radio3 ».", "Regarder les trois boutons radio."],
+          "data": "Radio1 puis Radio3",
+          "expected": "Seul Radio3 est sélectionné. Radio1 n'est plus sélectionné.",
+          "actual": "Seul Radio3 est sélectionné. Radio1 a été désélectionné automatiquement.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F1-03", "title": "Cocher puis décocher une case", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "Une case à cocher change d'état à chaque clic.",
+          "preconditions": "La case « Option1 » n'est pas cochée.",
+          "steps": ["Cliquer sur la case « Option1 ».", "Vérifier qu'elle est cochée.", "Cliquer une deuxième fois sur « Option1 ».", "Vérifier qu'elle n'est plus cochée."],
+          "data": "Option1",
+          "expected": "La case est cochée après le 1er clic, puis décochée après le 2e clic.",
+          "actual": "La case est cochée après le 1er clic, puis décochée après le 2e clic.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F1-04", "title": "Cocher plusieurs cases", "priority": "Moyenne", "type": "Fonctionnel",
+          "goal": "Contrairement aux boutons radio, plusieurs cases peuvent être cochées ensemble.",
+          "preconditions": "Aucune case n'est cochée.",
+          "steps": ["Cocher « Option1 ».", "Cocher « Option2 ».", "Cocher « Option3 ».", "Regarder les trois cases."],
+          "data": "Option1, Option2, Option3",
+          "expected": "Les trois cases sont cochées en même temps.",
+          "actual": "Les trois cases sont cochées en même temps.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F1-05", "title": "Cocher une case en cliquant sur son texte", "priority": "Moyenne", "type": "Accessibilité",
+          "goal": "Sur un site accessible, cliquer sur le mot « Option2 » coche la case (règle WCAG 1.3.1).",
+          "preconditions": "La case « Option2 » n'est pas cochée.",
+          "steps": ["Cliquer sur le mot « Option2 », à droite de la case (pas sur la case elle-même).", "Regarder la case Option2."],
+          "data": "Texte « Option2 »",
+          "expected": "La case Option2 devient cochée.",
+          "actual": "Rien ne se passe : la case reste vide. Dans le code de la page, le texte est relié à un identifiant « benz » qui n'existe pas (la case s'appelle « checkBoxOption2 »).",
+          "status": "FAIL",
+          "anomaly": "BUG-F1-01"
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "member": "E2",
+      "name": "Listes déroulantes",
+      "objective": "Vérifier que l'utilisateur peut choisir une valeur dans la liste simple, et que la liste des pays propose les bonnes suggestions au bon moment, en nombre raisonnable.",
+      "scope": "Bloc « Dropdown Example » (liste simple) et bloc « Suggession Class Example » (champ pays avec suggestions).",
+      "risks": [
+        { "risk": "La valeur choisie n'est pas gardée", "impact": "Élevé", "mitigation": "TC-F2-01, TC-F2-03" },
+        { "risk": "Des suggestions apparaissent trop tôt", "impact": "Faible", "mitigation": "TC-F2-04" },
+        { "risk": "La liste de suggestions est beaucoup trop longue", "impact": "Moyen", "mitigation": "TC-F2-05" }
+      ],
+      "success_criteria": "La valeur choisie est toujours celle affichée et les règles prévues par la page (2 lettres minimum, 10 suggestions maximum) sont respectées.",
+      "cases": [
+        {
+          "id": "TC-F2-01", "title": "Choisir une option dans la liste simple", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "La valeur choisie dans la liste est bien retenue.",
+          "preconditions": "La liste affiche « Select ».",
+          "steps": ["Ouvrir la liste « Dropdown Example ».", "Choisir « Option2 ».", "Regarder la valeur affichée."],
+          "data": "Option2",
+          "expected": "La liste affiche « Option2 ».",
+          "actual": "La liste affiche « Option2 ».",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F2-02", "title": "Contenu de la liste simple", "priority": "Moyenne", "type": "Contenu",
+          "goal": "La liste propose exactement les bons choix, dans le bon ordre.",
+          "preconditions": "La page est ouverte.",
+          "steps": ["Ouvrir la liste « Dropdown Example ».", "Lire toutes les options proposées."],
+          "data": "—",
+          "expected": "4 options dans cet ordre : Select, Option1, Option2, Option3.",
+          "actual": "4 options dans cet ordre : Select, Option1, Option2, Option3.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F2-03", "title": "Choisir un pays avec les suggestions", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "En tapant le début d'un pays, on peut le choisir dans les suggestions.",
+          "preconditions": "Le champ pays est vide.",
+          "steps": ["Taper « Tun » dans le champ pays.", "Attendre les suggestions.", "Cliquer sur « Tunisia ».", "Regarder le contenu du champ."],
+          "data": "Tun → Tunisia",
+          "expected": "Le champ contient « Tunisia ».",
+          "actual": "« Tunisia » est proposé ; après le clic, le champ contient « Tunisia ».",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F2-04", "title": "Pas de suggestion avec une seule lettre", "priority": "Basse", "type": "Valeur limite",
+          "goal": "La page est réglée pour ne rien proposer avant 2 lettres (minLength = 2).",
+          "preconditions": "Le champ pays est vide.",
+          "steps": ["Taper une seule lettre : « a ».", "Attendre environ 1 seconde.", "Regarder sous le champ."],
+          "data": "a",
+          "expected": "Aucune suggestion n'apparaît.",
+          "actual": "Aucune suggestion n'apparaît.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F2-05", "title": "10 suggestions au maximum", "priority": "Moyenne", "type": "Valeur limite",
+          "goal": "Le code de la page demande d'afficher au plus 10 suggestions (maxResults: 10).",
+          "preconditions": "Le champ pays est vide.",
+          "steps": ["Taper « an » dans le champ pays.", "Compter les suggestions affichées."],
+          "data": "an",
+          "expected": "10 suggestions au maximum.",
+          "actual": "86 pays sont affichés. Le réglage « maxResults » n'existe pas dans la bibliothèque jQuery UI utilisée, il est donc ignoré.",
+          "status": "FAIL",
+          "anomaly": "BUG-F2-01"
+        }
+      ],
+      "exploratory": [
+        {
+          "title": "Qualité des noms de pays",
+          "finding": "En parcourant la liste des 86 suggestions, on lit « Bosnia and Herzegowina » (faute : Herzegovina) et des pays qui n'existent plus : « Yugoslavia », « Netherlands Antilles », « East Timor ».",
+          "anomaly": "BUG-F2-02"
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "member": "E3",
+      "name": "Alertes JavaScript",
+      "objective": "Vérifier que les fenêtres « Alert » et « Confirm » affichent le bon message avec le nom saisi, qu'on peut les accepter ou les annuler, et que la page réagit correctement quand le nom est vide.",
+      "scope": "Bloc « Switch To Alert Example » : champ « Enter Your Name », boutons « Alert » et « Confirm ».",
+      "risks": [
+        { "risk": "Le message affiché est faux ou ne contient pas le nom", "impact": "Moyen", "mitigation": "TC-F3-01, TC-F3-02" },
+        { "risk": "La page reste bloquée après « Annuler »", "impact": "Élevé", "mitigation": "TC-F3-03" },
+        { "risk": "Aucun contrôle quand le nom est vide", "impact": "Faible", "mitigation": "TC-F3-05" }
+      ],
+      "success_criteria": "Les messages correspondent mot pour mot au texte prévu, aucune fenêtre ne reste ouverte et le champ est vidé après usage.",
+      "cases": [
+        {
+          "id": "TC-F3-01", "title": "Alerte avec le nom saisi", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "L'alerte salue l'utilisateur avec le nom qu'il a tapé.",
+          "preconditions": "Le champ nom est vide.",
+          "steps": ["Taper « TESTORA » dans « Enter Your Name ».", "Cliquer sur « Alert ».", "Lire le message.", "Cliquer sur OK."],
+          "data": "TESTORA",
+          "expected": "Message : « Hello TESTORA, share this practice page and share your knowledge ».",
+          "actual": "Le message affiché est exactement celui attendu.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F3-02", "title": "Confirmer avec OK", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "La fenêtre de confirmation affiche le nom et se ferme avec OK.",
+          "preconditions": "Le champ nom est vide.",
+          "steps": ["Taper « QA Team ».", "Cliquer sur « Confirm ».", "Lire le message.", "Cliquer sur OK."],
+          "data": "QA Team",
+          "expected": "Message : « Hello QA Team, Are you sure you want to confirm? », puis la fenêtre se ferme.",
+          "actual": "Le message est exact et la fenêtre se ferme après OK.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F3-03", "title": "Annuler la confirmation", "priority": "Haute", "type": "Fonctionnel",
+          "goal": "Après « Annuler », la fenêtre se ferme et la page fonctionne toujours.",
+          "preconditions": "Le champ nom est vide.",
+          "steps": ["Taper « Cancel Case ».", "Cliquer sur « Confirm ».", "Cliquer sur Annuler.", "Cliquer sur le bouton radio « Radio2 » pour vérifier que la page répond."],
+          "data": "Cancel Case",
+          "expected": "La fenêtre se ferme et Radio2 peut être sélectionné.",
+          "actual": "La fenêtre se ferme et Radio2 est bien sélectionné.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F3-04", "title": "Le champ se vide après l'alerte", "priority": "Moyenne", "type": "Fonctionnel",
+          "goal": "Après l'alerte, le champ nom est remis à zéro pour une nouvelle saisie.",
+          "preconditions": "Le champ nom est vide.",
+          "steps": ["Taper « Reset ».", "Cliquer sur « Alert » puis sur OK.", "Regarder le champ nom."],
+          "data": "Reset",
+          "expected": "Le champ nom est vide.",
+          "actual": "Le champ nom est vide.",
+          "status": "PASS"
+        },
+        {
+          "id": "TC-F3-05", "title": "Alerte sans nom", "priority": "Basse", "type": "Cas négatif",
+          "goal": "Si l'utilisateur n'a rien tapé, la page doit le prévenir au lieu d'afficher un message incomplet.",
+          "preconditions": "Le champ nom est vide.",
+          "steps": ["Laisser le champ nom vide.", "Cliquer sur « Alert ».", "Lire le message."],
+          "data": "(champ vide)",
+          "expected": "Un message demande de saisir un nom.",
+          "actual": "L'alerte affiche « Hello , share this practice page and share your knowledge » : le nom manque et il y a un espace avant la virgule. Aucune vérification n'est faite.",
+          "status": "FAIL",
+          "anomaly": "BUG-F3-01"
+        }
+      ]
+    }
+  ],
+  "anomalies": [
+    {
+      "id": "BUG-F1-01", "feature": "F1", "case": "TC-F1-05",
+      "title": "Cliquer sur le texte d'une option ne coche pas la case",
+      "severity": "Majeure", "priority": "P2", "status": "Ouverte",
+      "steps": "1. Ouvrir la page. 2. Cliquer sur le mot « Option2 » (pas sur la case).",
+      "expected": "La case Option2 se coche.",
+      "actual": "La case reste vide. Le texte est relié à l'identifiant « benz » alors que la case s'appelle « checkBoxOption2 ». Même problème pour Option1, Option3 et les trois boutons radio.",
+      "impact": "Accessibilité : un lecteur d'écran ne sait pas lire le nom de la case, et la zone cliquable se limite à un petit carré de 13 pixels.",
+      "fix": "Écrire <label for=\"checkBoxOption2\"> (même nom que la case), ou retirer l'attribut for."
+    },
+    {
+      "id": "BUG-F2-01", "feature": "F2", "case": "TC-F2-05",
+      "title": "La liste des pays affiche 86 suggestions au lieu de 10 maximum",
+      "severity": "Mineure", "priority": "P3", "status": "Ouverte",
+      "steps": "1. Ouvrir la page. 2. Taper « an » dans le champ pays.",
+      "expected": "10 suggestions au maximum, comme prévu dans le code de la page.",
+      "actual": "86 suggestions sont affichées.",
+      "impact": "Liste très longue qui recouvre la page ; difficile à utiliser, surtout sur téléphone.",
+      "fix": "Couper la liste à 10 résultats dans la fonction « source » de l'auto-complétion."
+    },
+    {
+      "id": "BUG-F2-02", "feature": "F2", "case": "Test exploratoire",
+      "title": "Noms de pays mal écrits ou qui n'existent plus",
+      "severity": "Mineure", "priority": "P4", "status": "Ouverte",
+      "steps": "1. Taper « Bosn » puis « Yugo » dans le champ pays.",
+      "expected": "« Bosnia and Herzegovina » et uniquement des pays actuels.",
+      "actual": "« Bosnia and Herzegowina » (faute), et « Yugoslavia », « Netherlands Antilles », « East Timor » sont proposés.",
+      "impact": "L'utilisateur peut choisir un pays invalide.",
+      "fix": "Remplacer la liste par la liste officielle ISO 3166-1."
+    },
+    {
+      "id": "BUG-F3-01", "feature": "F3", "case": "TC-F3-05",
+      "title": "L'alerte s'affiche même quand le nom est vide",
+      "severity": "Mineure", "priority": "P3", "status": "Ouverte",
+      "steps": "1. Laisser « Enter Your Name » vide. 2. Cliquer sur « Alert ».",
+      "expected": "Un message demande de saisir un nom.",
+      "actual": "« Hello , share this practice page and share your knowledge ».",
+      "impact": "Message incorrect affiché à l'utilisateur ; aucune vérification de la saisie.",
+      "fix": "Vérifier que le nom n'est pas vide (value.trim()) avant d'afficher l'alerte."
+    }
+  ]
+}

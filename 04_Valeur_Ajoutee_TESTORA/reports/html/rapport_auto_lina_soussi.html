@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>TESTORA · Automatisation Lina Soussi</title><style>
+@page { size: A4; margin: 16mm 15mm 18mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #1b1b1f; font-size: 10.2pt; line-height: 1.55; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 6pt; }
+h2 { font-size: 16pt; margin: 0 0 10pt; padding: 0 0 5pt; border-bottom: 2.5px solid #6a4ce2; break-after: avoid; }
+h3 { font-size: 12pt; margin: 16pt 0 6pt; break-after: avoid; color: #2b1f6b; }
+h4 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .09em; color: #6a4ce2; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.muted { color: #666; }
+.page { break-before: page; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9pt; }
+tr { break-inside: avoid; }
+th { background: #f1effc; color: #2b1f6b; text-align: left; padding: 5pt 7pt; border: 1px solid #ddd8f6; font-weight: 600; }
+td { padding: 5pt 7pt; border: 1px solid #e6e6ea; vertical-align: top; }
+td.c, th.c { text-align: center; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.nw { white-space: nowrap; }
+ol, ul { margin: 0; padding-left: 15pt; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+.badge { display: inline-block; padding: 1.5pt 8pt; border-radius: 9pt; font-weight: 700; font-size: 8pt; white-space: nowrap; }
+.PASS { background: #dff5e3; color: #006c10; } .FAIL, .ERROR { background: #fde2e2; color: #b42324; }
+.sev { color: #fff; } .sev-Majeure, .sev-Bloquante { background: #dc3c3d; } .sev-Mineure { background: #f18a59; color: #111; } .sev-Triviale { background: #e7e7e7; color: #111; }
+.box { border: 1px solid #e6e6ea; border-radius: 9pt; padding: 10pt 12pt; margin: 8pt 0; break-inside: avoid; }
+.box.accent { border-left: 4pt solid #6a4ce2; background: #faf9ff; }
+.box.ok { border-left: 4pt solid #0aac23; background: #f5fcf6; } .box.ko { border-left: 4pt solid #dc3c3d; background: #fff6f6; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0 12pt; }
+.kpi { border: 1px solid #e6e6ea; border-radius: 9pt; padding: 8pt 10pt; }
+.kpi b { font-size: 18pt; display: block; } .kpi small { color: #666; font-size: 8pt; }
+.log { background: #0f1424; color: #d9def0; border-radius: 7pt; padding: 8pt 10pt; font-family: Consolas, monospace;
+       font-size: 7.5pt; white-space: pre-wrap; line-height: 1.45; }
+.log .p { color: #5fd47a; } .log .f { color: #ff8b8b; } .log .s { color: #8fd3ff; }
+.code { background: #fbfbfd; border: 1px solid #e6e6ea; border-radius: 7pt; padding: 8pt 10pt; font-family: Consolas, monospace;
+        font-size: 7.3pt; white-space: pre-wrap; line-height: 1.4; }
+.code .k { color: #6a4ce2; font-weight: 700; } .code .c { color: #888; } .code .s { color: #0b7a3e; }
+figure { margin: 6pt 0 12pt; break-inside: avoid; }
+figure img { width: 100%; border: 1px solid #d8d8e0; border-radius: 6pt; display: block; }
+figcaption { font-size: 8.5pt; color: #444; margin-top: 4pt; }
+figcaption b { color: #6a4ce2; }
+/* Fiche de cas (rapport manuel) */
+.fiche { border: 1.5px solid #ddd8f6; border-radius: 10pt; margin: 12pt 0; overflow: hidden; break-inside: avoid; }
+.fiche > header { background: #f1effc; padding: 7pt 12pt; display: flex; align-items: center; gap: 10pt; }
+.fiche > header .id { font-family: Consolas, monospace; font-weight: 800; color: #6a4ce2; }
+.fiche > header .t { font-weight: 700; flex: 1; }
+.fiche table { margin: 0; border: 0; } .fiche td, .fiche th { border-left: 0; border-right: 0; }
+.fiche th { width: 27%; background: #fff; color: #555; font-weight: 600; }
+.fiche figure { margin: 8pt 12pt 10pt; }
+/* Couverture */
+.cover { height: 263mm; display: flex; flex-direction: column; justify-content: space-between; background: #0f1424; color: #fff;
+         margin: -16mm -15mm 0; padding: 20mm 20mm 18mm; }
+.cover .brand { letter-spacing: .42em; font-weight: 800; font-size: 12pt; display: flex; align-items: center; gap: 10pt; }
+.cover .brand i { width: 15pt; height: 15pt; border-radius: 4pt; background: #6a4ce2; }
+.cover h1 { font-size: 31pt; line-height: 1.12; margin: 0 0 10pt; }
+.cover .eyebrow { color: #b6a9f5; text-transform: uppercase; letter-spacing: .18em; font-size: 9pt; font-weight: 700; }
+.cover .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20pt; }
+.cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 24pt; font-size: 9.5pt; color: #c9cfdf; flex: 1; }
+.cover .meta b { color: #fff; display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .12em; opacity: .65; }
+.cover .who div { padding: 5pt 0; border-bottom: 1px solid #ffffff22; font-size: 11pt; }
+.cover .who span { opacity: .6; font-size: 9pt; }
+.seal { display: flex; gap: 14pt; align-items: center; border: 1.5px solid #ddd8f6; border-radius: 10pt; padding: 10pt; break-inside: avoid; }
+.seal code { font-size: 7.5pt; word-break: break-all; }
+.sign { font-size: 8pt; color: #666; border-top: 1px solid #e6e6ea; margin-top: 16pt; padding-top: 6pt; }
+</style></head><body><section class="cover">
+      <div class="brand"><i></i>TESTORA</div>
+      <div><p class="eyebrow">Projet final · Test logiciel manuel et automatisé</p>
+        <h1>Rapport d&#x27;automatisation · Lina Soussi</h1><p style="font-size:12pt;color:#c9cfdf;max-width:145mm">F1 — Boutons radio et cases à cocher : chaque cas de test automatisé avec Selenium WebDriver (Python), étape par étape, avec ses captures d&#x27;écran et ses vérifications.</p></div>
+      <div class="who"><div>Lina Soussi <span>· Testeuse QA · Boutons radio &amp; cases à cocher</span></div></div>
+      <div class="row">
+        <div class="meta">
+          <div><b>Site testé</b>Rahul Shetty Automation Practice<br><span class="mono" style="color:#b6a9f5">https://rahulshettyacademy.com/AutomationPractice/</span></div>
+          <div><b>Date d'exécution</b>4 décembre 2026</div>
+          <div><b>Classe · Année</b>[Classe] · 2026-2027</div>
+          <div><b>Sceau de preuve</b><span class="mono" style="color:#b6a9f5">TST-8B86-C331-3C95</span></div>
+        </div>
+        <div style="width:118px;flex:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="118" height="118" font-family="Segoe UI, Arial"><circle cx="120.0" cy="120.0" r="118.0" fill="#0f1424"/><line x1="120.0" y1="45.6" x2="120.0" y2="21.2" stroke="hsl(250,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="127.3" y1="46.0" x2="130.4" y2="14.8" stroke="hsl(242,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="134.5" y1="47.0" x2="139.3" y2="23.1" stroke="hsl(230,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="141.6" y1="48.8" x2="147.3" y2="29.9" stroke="hsl(266,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="148.5" y1="51.3" x2="161.3" y2="20.2" stroke="hsl(274,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="155.1" y1="54.4" x2="161.2" y2="43.0" stroke="hsl(250,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="161.3" y1="58.1" x2="168.5" y2="47.4" stroke="hsl(242,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="167.2" y1="62.5" x2="172.5" y2="56.1" stroke="hsl(254,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="172.6" y1="67.4" x2="181.7" y2="58.3" stroke="hsl(246,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="177.5" y1="72.8" x2="203.5" y2="51.5" stroke="hsl(234,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="181.9" y1="78.7" x2="204.1" y2="63.8" stroke="hsl(238,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="185.6" y1="84.9" x2="201.0" y2="76.7" stroke="hsl(222,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="188.7" y1="91.5" x2="224.0" y2="76.9" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="191.2" y1="98.4" x2="230.0" y2="86.6" stroke="hsl(218,75%,73%)" stroke-width="2.4" stroke-linecap="round"/><line x1="193.0" y1="105.5" x2="228.2" y2="98.5" stroke="hsl(250,75%,71%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.0" y1="112.7" x2="218.3" y2="110.3" stroke="hsl(262,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.4" y1="120.0" x2="209.6" y2="120.0" stroke="hsl(254,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="194.0" y1="127.3" x2="202.3" y2="128.1" stroke="hsl(222,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="193.0" y1="134.5" x2="212.4" y2="138.4" stroke="hsl(230,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="191.2" y1="141.6" x2="199.1" y2="144.0" stroke="hsl(278,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="188.7" y1="148.5" x2="196.4" y2="151.6" stroke="hsl(274,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="185.6" y1="155.1" x2="209.2" y2="167.7" stroke="hsl(242,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="181.9" y1="161.3" x2="196.4" y2="171.1" stroke="hsl(250,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="177.5" y1="167.2" x2="198.2" y2="184.1" stroke="hsl(230,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="172.6" y1="172.6" x2="188.2" y2="188.2" stroke="hsl(230,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="167.2" y1="177.5" x2="191.4" y2="207.0" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="161.3" y1="181.9" x2="181.3" y2="211.7" stroke="hsl(270,75%,71%)" stroke-width="2.4" stroke-linecap="round"/><line x1="155.1" y1="185.6" x2="162.2" y2="199.0" stroke="hsl(222,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="148.5" y1="188.7" x2="157.8" y2="211.3" stroke="hsl(222,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="141.6" y1="191.2" x2="151.4" y2="223.3" stroke="hsl(254,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="134.5" y1="193.0" x2="137.9" y2="210.1" stroke="hsl(270,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="127.3" y1="194.0" x2="129.5" y2="216.0" stroke="hsl(266,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="120.0" y1="194.4" x2="120.0" y2="221.1" stroke="hsl(254,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="112.7" y1="194.0" x2="111.9" y2="202.3" stroke="hsl(250,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="105.5" y1="193.0" x2="98.0" y2="230.4" stroke="hsl(254,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="98.4" y1="191.2" x2="91.3" y2="214.5" stroke="hsl(234,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="91.5" y1="188.7" x2="84.8" y2="204.9" stroke="hsl(266,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="84.9" y1="185.6" x2="72.3" y2="209.2" stroke="hsl(250,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="78.7" y1="181.9" x2="63.8" y2="204.1" stroke="hsl(274,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="72.8" y1="177.5" x2="69.0" y2="182.2" stroke="hsl(238,75%,58%)" stroke-width="2.4" stroke-linecap="round"/><line x1="67.4" y1="172.6" x2="45.3" y2="194.7" stroke="hsl(254,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="62.5" y1="167.2" x2="50.7" y2="176.8" stroke="hsl(246,75%,62%)" stroke-width="2.4" stroke-linecap="round"/><line x1="58.1" y1="161.3" x2="37.9" y2="174.9" stroke="hsl(266,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="54.4" y1="155.1" x2="43.0" y2="161.2" stroke="hsl(262,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="51.3" y1="148.5" x2="20.2" y2="161.3" stroke="hsl(266,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="48.8" y1="141.6" x2="18.9" y2="150.7" stroke="hsl(222,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="47.0" y1="134.5" x2="25.4" y2="138.8" stroke="hsl(254,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="46.0" y1="127.3" x2="21.7" y2="129.7" stroke="hsl(278,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="45.6" y1="120.0" x2="18.9" y2="120.0" stroke="hsl(234,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="46.0" y1="112.7" x2="26.3" y2="110.8" stroke="hsl(222,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><line x1="47.0" y1="105.5" x2="9.6" y2="98.0" stroke="hsl(238,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="48.8" y1="98.4" x2="40.9" y2="96.0" stroke="hsl(274,75%,59%)" stroke-width="2.4" stroke-linecap="round"/><line x1="51.3" y1="91.5" x2="20.2" y2="78.7" stroke="hsl(250,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="54.4" y1="84.9" x2="39.0" y2="76.7" stroke="hsl(246,75%,63%)" stroke-width="2.4" stroke-linecap="round"/><line x1="58.1" y1="78.7" x2="47.4" y2="71.5" stroke="hsl(274,75%,61%)" stroke-width="2.4" stroke-linecap="round"/><line x1="62.5" y1="72.8" x2="57.8" y2="69.0" stroke="hsl(254,75%,58%)" stroke-width="2.4" stroke-linecap="round"/><line x1="67.4" y1="67.4" x2="48.5" y2="48.5" stroke="hsl(262,75%,67%)" stroke-width="2.4" stroke-linecap="round"/><line x1="72.8" y1="62.5" x2="47.1" y2="31.2" stroke="hsl(230,75%,73%)" stroke-width="2.4" stroke-linecap="round"/><line x1="78.7" y1="58.1" x2="61.3" y2="32.1" stroke="hsl(246,75%,69%)" stroke-width="2.4" stroke-linecap="round"/><line x1="84.9" y1="54.4" x2="74.5" y2="34.9" stroke="hsl(242,75%,65%)" stroke-width="2.4" stroke-linecap="round"/><line x1="91.5" y1="51.3" x2="76.9" y2="16.0" stroke="hsl(266,75%,72%)" stroke-width="2.4" stroke-linecap="round"/><line x1="98.4" y1="48.8" x2="91.3" y2="25.5" stroke="hsl(218,75%,66%)" stroke-width="2.4" stroke-linecap="round"/><line x1="105.5" y1="47.0" x2="98.9" y2="14.1" stroke="hsl(262,75%,70%)" stroke-width="2.4" stroke-linecap="round"/><line x1="112.7" y1="46.0" x2="110.8" y2="26.3" stroke="hsl(250,75%,64%)" stroke-width="2.4" stroke-linecap="round"/><path d="M123.0,60.1 A60.0,60.0 0 0 1 141.6,64.0" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M147.1,66.5 A60.0,60.0 0 0 1 162.5,77.7" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M166.5,82.1 A60.0,60.0 0 0 1 176.1,98.6" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M177.9,104.3 A60.0,60.0 0 0 1 179.9,123.3" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M179.3,129.2 A60.0,60.0 0 0 1 173.4,147.4" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><path d="M170.4,152.6 A60.0,60.0 0 0 1 157.6,166.7" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M152.8,170.2 A60.0,60.0 0 0 1 135.4,178.0" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M129.5,179.2 A60.0,60.0 0 0 1 110.5,179.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M104.6,178.0 A60.0,60.0 0 0 1 87.2,170.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M82.4,166.7 A60.0,60.0 0 0 1 69.6,152.6" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><path d="M66.6,147.4 A60.0,60.0 0 0 1 60.7,129.2" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M60.1,123.3 A60.0,60.0 0 0 1 62.1,104.3" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M63.9,98.6 A60.0,60.0 0 0 1 73.5,82.1" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M77.5,77.7 A60.0,60.0 0 0 1 92.9,66.5" fill="none" stroke="#0aac23" stroke-width="9" stroke-linecap="butt"/><path d="M98.4,64.0 A60.0,60.0 0 0 1 117.0,60.1" fill="none" stroke="#dc3c3d" stroke-width="9" stroke-linecap="butt"/><text x="120.0" y="114.0" text-anchor="middle" fill="#b6a9f5" font-size="11" font-weight="700" letter-spacing="3">TESTORA</text><text x="120.0" y="130.0" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">8B86·C331</text><text x="120.0" y="144.0" text-anchor="middle" fill="#9aa3bd" font-size="8">3C95</text></svg></div>
+      </div></section><section class="page"><h2>1. Résumé</h2>
+      <div class="kpis"><div class="kpi"><small>Cas automatisés</small><b>5</b></div>
+        <div class="kpi"><small>Réussis</small><b>4</b></div>
+        <div class="kpi"><small>Taux de réussite</small><b>80 %</b></div>
+        <div class="kpi"><small>Durée totale</small><b>20 s</b></div></div>
+      <table><tr><th>Cas</th><th>Titre</th><th class="c">Priorité</th><th class="c">Captures</th><th class="c">Vérifications</th>
+        <th class="n">Durée</th><th class="c">Résultat</th></tr><tr><td class='mono nw'><b>TC-F1-01</b></td><td>Choisir un bouton radio</td><td class='c'>Haute</td><td class='c'>2</td><td class='c'>3</td><td class='n'>9.4 s</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='mono nw'><b>TC-F1-02</b></td><td>Un seul bouton radio à la fois</td><td class='c'>Haute</td><td class='c'>2</td><td class='c'>2</td><td class='n'>2.5 s</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='mono nw'><b>TC-F1-03</b></td><td>Cocher puis décocher une case</td><td class='c'>Haute</td><td class='c'>2</td><td class='c'>3</td><td class='n'>2.4 s</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='mono nw'><b>TC-F1-04</b></td><td>Cocher plusieurs cases</td><td class='c'>Moyenne</td><td class='c'>1</td><td class='c'>2</td><td class='n'>2.5 s</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='mono nw'><b>TC-F1-05</b></td><td>Cocher une case en cliquant sur son texte</td><td class='c'>Moyenne</td><td class='c'>2</td><td class='c'>1</td><td class='n'>2.3 s</td><td class='c'><span class="badge FAIL">✕ FAIL</span></td></tr></table>
+
+      <h2 style="margin-top:20pt">2. Le script</h2>
+      <table><tr><th style="width:26%">Fichier</th><td class="mono">02_Livrable_Automatisation/etudiant1_lina_soussi.py</td></tr>
+        <tr><th>Outils</th><td>Python 3.13.14 · Selenium 4.54.0 · chrome 158.0.8127.37 · fenêtre 1366×900</td></tr>
+        <tr><th>Lancer dans VS Code</th><td>Ouvrir le dossier TESTORA → onglet <b>Exécuter et déboguer</b> (Ctrl+Shift+D) →
+          choisir « F1 · Lina Soussi » → <b>F5</b>. Chrome s'ouvre et exécute les cas.</td></tr>
+        <tr><th>Lancer en terminal</th><td class="mono">cd 02_Livrable_Automatisation<br>python etudiant1_lina_soussi.py</td></tr>
+        <tr><th>Sorties</th><td class="mono">results/F1.json · logs/etudiant1_lina_soussi_20261204_204659.log · screenshots/F1/</td></tr></table>
+    </section>
+    <section class="page"><h2>3. Sélecteurs et assertions</h2>
+      <h3>3.1 Sélecteurs utilisés (8)</h3>
+      <p>Le script suit la méthode du <b>TP Selenium du cours</b> : chaque élément est trouvé directement avec
+      <code>driver.find_element(By.…, "…")</code> / <code>find_elements</code>, ou avec une attente explicite
+      <code>WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.…, "…")))</code> quand il faut attendre
+      l'élément. Le tableau est construit en relisant le script : chaque sélecteur apparaît avec sa ligne.</p>
+      <table><tr><th>Élément</th><th class='c'>Stratégie</th><th>Sélecteur</th><th class='c'>Attente</th><th class='c'>Trouvé(s)</th></tr><tr><td>les 3 boutons radio</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>input[name=&#x27;radioButton&#x27;]</td><td class='c'>find_elements</td><td class='c'>1</td></tr><tr><td>Radio1</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>input[value=&#x27;radio1&#x27;]</td><td class='c'>EC.element_to_be_clickable</td><td class='c'>1</td></tr><tr><td>Radio3</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>input[value=&#x27;radio3&#x27;]</td><td class='c'>EC.element_to_be_clickable</td><td class='c'>1</td></tr><tr><td>case Option1</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.ID</span></td><td class='mono'>checkBoxOption1</td><td class='c'>EC.element_to_be_clickable</td><td class='c'>1</td></tr><tr><td>les 3 cases</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>#checkbox-example input[type=&#x27;checkbox&#x27;]</td><td class='c'>find_elements</td><td class='c'>1</td></tr><tr><td>bloc Checkbox Example</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.ID</span></td><td class='mono'>checkbox-example</td><td class='c'>find_element</td><td class='c'>1</td></tr><tr><td>texte « Option2 »</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.XPATH</span></td><td class='mono'>//div[@id=&#x27;checkbox-example&#x27;]//label[contains(., &#x27;Option2&#x27;)]</td><td class='c'>find_element</td><td class='c'>1</td></tr><tr><td>case Option2</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.ID</span></td><td class='mono'>checkBoxOption2</td><td class='c'>find_element</td><td class='c'>1</td></tr></table>
+      <div class="box accent"><b>Pourquoi ces sélecteurs ?</b> Priorité à l'<b>id</b> (unique et stable) ; quand la page
+      n'en fournit pas, un <b>attribut stable</b> (name, value) en CSS ; un <b>XPath relatif</b> seulement pour
+      cibler un texte. Jamais de XPath absolu (/html/body/div[3]/…) qui casse au moindre changement de la page.</div>
+      <h3>3.2 Assertions (11 vérifications, 10 réussies)</h3>
+      <p>Comme dans le TP, chaque vérification est une instruction <code>assert condition, "message"</code> placée dans un
+      bloc <code>try</code>. Si elle est fausse, Python lève <code>AssertionError</code> : le bloc <code>except</code> prend un
+      screenshot avec <code>driver.save_screenshot()</code> et le cas est affiché <b>❌ FAIL</b> ; sinon <b>✅ PASS</b>.
+      Le message de l'assert donne la valeur réellement obtenue.</p>
+      <table><tr><th>Type d'assertion</th><th>Rôle</th><th class="n">Utilisations</th></tr>
+      <tr><td class='mono'><b>assert not</b></td><td>La condition doit être fausse (ex. not case.is_selected())</td><td class='n'>4</td></tr><tr><td class='mono'><b>assert vrai</b></td><td>La condition doit être vraie (ex. case.is_selected())</td><td class='n'>3</td></tr><tr><td class='mono'><b>assert ==</b></td><td>Valeur obtenue identique à la valeur attendue (ex. first_selected_option.text == &quot;Option2&quot;)</td><td class='n'>4</td></tr></table>
+      </section><section class="page">
+          <h2>4.1 TC-F1-01 · Choisir un bouton radio</h2>
+          <table><tr><th style="width:26%">Objectif</th><td>Un clic sur un bouton radio le sélectionne, et lui seul.</td></tr>
+            <tr><th>Résultat attendu</th><td>Radio1 est sélectionné. Radio2 et Radio3 ne le sont pas.</td></tr>
+            <tr><th>Priorité · durée</th><td>Haute · 9.43 s</td></tr>
+            <tr><th>Résultat</th><td><span class="badge PASS">✓ PASS</span> Toutes les vérifications sont correctes.</td></tr></table>
+          <h4>Sélecteurs utilisés dans ce cas</h4><table><tr><th>Élément</th><th class='c'>Stratégie</th><th>Sélecteur</th><th class='c'>Attente</th><th class='c'>Trouvé(s)</th><th class='c'>Ligne</th></tr><tr><td>les 3 boutons radio</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>input[name=&#x27;radioButton&#x27;]</td><td class='c'>find_elements</td><td class='c'>1</td><td class='c mono'>l.44</td></tr></table>
+          <h4>Assertions exécutées</h4><table><tr><th class='c'>Ligne</th><th>Assertion</th><th>Attendu</th><th>Obtenu</th><th class='c'>Résultat</th></tr><tr><td class='c mono'>l.46</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert not</span><br>assert not any(r.is_selected() for r in radios)</td><td class='mono'>False</td><td class='mono'>False</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='c mono'>l.51</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert vrai</span><br>assert radios[0].is_selected()</td><td class='mono'>True</td><td class='mono'>True</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='c mono'>l.52</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert ==</span><br>assert choisis == [&quot;radio1&quot;]</td><td class='mono'>[&quot;radio1&quot;]</td><td class='mono'>[&quot;radio1&quot;]</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr></table>
+          <h4>Déroulement en images</h4><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-01_01.png"><figcaption><b>Étape 1</b> · Page ouverte : aucun bouton radio n&#x27;est choisi</figcaption></figure><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-01_02.png"><figcaption><b>Étape 2</b> · Clic sur Radio1</figcaption></figure>
+          
+          <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-01_resultat.png"><figcaption><b>Capture finale</b> · verdict <span class="badge PASS">✓ PASS</span></figcaption></figure>
+          <div class="box ok"><b>Conclusion :</b> le comportement du site est conforme.</div>
+          <h4>Journal d'exécution du cas</h4><div class="log">20:46:59 | ▶ TC-F1-01 — Choisir un bouton radio
+<span class="s">20:47:08 |     1. Page ouverte : aucun bouton radio n&#x27;est choisi</span>
+<span class="s">20:47:08 |     2. Clic sur Radio1</span>
+20:47:09 |       ✓ l.46 assert not any(r.is_selected() for r in radios)
+20:47:09 |       ✓ l.51 assert radios[0].is_selected()
+20:47:09 |       ✓ l.52 assert choisis == [&quot;radio1&quot;]
+<span class="p">20:47:09 | TC-F1-01: ✅ PASS (9431 ms)</span></div>
+        </section><section class="page">
+          <h2>4.2 TC-F1-02 · Un seul bouton radio à la fois</h2>
+          <table><tr><th style="width:26%">Objectif</th><td>Choisir un autre bouton radio retire automatiquement le choix précédent.</td></tr>
+            <tr><th>Résultat attendu</th><td>Seul Radio3 est sélectionné. Radio1 n&#x27;est plus sélectionné.</td></tr>
+            <tr><th>Priorité · durée</th><td>Haute · 2.48 s</td></tr>
+            <tr><th>Résultat</th><td><span class="badge PASS">✓ PASS</span> Toutes les vérifications sont correctes.</td></tr></table>
+          <h4>Sélecteurs utilisés dans ce cas</h4><table><tr><th>Élément</th><th class='c'>Stratégie</th><th>Sélecteur</th><th class='c'>Attente</th><th class='c'>Trouvé(s)</th><th class='c'>Ligne</th></tr><tr><td>Radio1</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>input[value=&#x27;radio1&#x27;]</td><td class='c'>EC.element_to_be_clickable</td><td class='c'>1</td><td class='c mono'>l.65</td></tr><tr><td>Radio3</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>input[value=&#x27;radio3&#x27;]</td><td class='c'>EC.element_to_be_clickable</td><td class='c'>1</td><td class='c mono'>l.66</td></tr></table>
+          <h4>Assertions exécutées</h4><table><tr><th class='c'>Ligne</th><th>Assertion</th><th>Attendu</th><th>Obtenu</th><th class='c'>Résultat</th></tr><tr><td class='c mono'>l.72</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert not</span><br>assert not radio1.is_selected()</td><td class='mono'>False</td><td class='mono'>False</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='c mono'>l.73</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert vrai</span><br>assert radio3.is_selected()</td><td class='mono'>True</td><td class='mono'>True</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr></table>
+          <h4>Déroulement en images</h4><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-02_01.png"><figcaption><b>Étape 1</b> · Clic sur Radio1</figcaption></figure><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-02_02.png"><figcaption><b>Étape 2</b> · Clic sur Radio3 : Radio1 doit se désélectionner</figcaption></figure>
+          
+          <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-02_resultat.png"><figcaption><b>Capture finale</b> · verdict <span class="badge PASS">✓ PASS</span></figcaption></figure>
+          <div class="box ok"><b>Conclusion :</b> le comportement du site est conforme.</div>
+          <h4>Journal d'exécution du cas</h4><div class="log">20:47:09 | ▶ TC-F1-02 — Un seul bouton radio à la fois
+<span class="s">20:47:11 |     1. Clic sur Radio1</span>
+<span class="s">20:47:11 |     2. Clic sur Radio3 : Radio1 doit se désélectionner</span>
+20:47:12 |       ✓ l.72 assert not radio1.is_selected()
+20:47:12 |       ✓ l.73 assert radio3.is_selected()
+<span class="p">20:47:12 | TC-F1-02: ✅ PASS (2479 ms)</span></div>
+        </section><section class="page">
+          <h2>4.3 TC-F1-03 · Cocher puis décocher une case</h2>
+          <table><tr><th style="width:26%">Objectif</th><td>Une case à cocher change d&#x27;état à chaque clic.</td></tr>
+            <tr><th>Résultat attendu</th><td>La case est cochée après le 1er clic, puis décochée après le 2e clic.</td></tr>
+            <tr><th>Priorité · durée</th><td>Haute · 2.42 s</td></tr>
+            <tr><th>Résultat</th><td><span class="badge PASS">✓ PASS</span> Toutes les vérifications sont correctes.</td></tr></table>
+          <h4>Sélecteurs utilisés dans ce cas</h4><table><tr><th>Élément</th><th class='c'>Stratégie</th><th>Sélecteur</th><th class='c'>Attente</th><th class='c'>Trouvé(s)</th><th class='c'>Ligne</th></tr><tr><td>case Option1</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.ID</span></td><td class='mono'>checkBoxOption1</td><td class='c'>EC.element_to_be_clickable</td><td class='c'>1</td><td class='c mono'>l.86</td></tr></table>
+          <h4>Assertions exécutées</h4><table><tr><th class='c'>Ligne</th><th>Assertion</th><th>Attendu</th><th>Obtenu</th><th class='c'>Résultat</th></tr><tr><td class='c mono'>l.87</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert not</span><br>assert not option1.is_selected()</td><td class='mono'>False</td><td class='mono'>False</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='c mono'>l.91</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert vrai</span><br>assert option1.is_selected()</td><td class='mono'>True</td><td class='mono'>True</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='c mono'>l.95</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert not</span><br>assert not option1.is_selected()</td><td class='mono'>False</td><td class='mono'>False</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr></table>
+          <h4>Déroulement en images</h4><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-03_01.png"><figcaption><b>Étape 1</b> · 1er clic sur Option1 → la case est cochée</figcaption></figure><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-03_02.png"><figcaption><b>Étape 2</b> · 2e clic sur Option1 → la case est décochée</figcaption></figure>
+          
+          <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-03_resultat.png"><figcaption><b>Capture finale</b> · verdict <span class="badge PASS">✓ PASS</span></figcaption></figure>
+          <div class="box ok"><b>Conclusion :</b> le comportement du site est conforme.</div>
+          <h4>Journal d'exécution du cas</h4><div class="log">20:47:12 | ▶ TC-F1-03 — Cocher puis décocher une case
+<span class="s">20:47:14 |     1. 1er clic sur Option1 → la case est cochée</span>
+<span class="s">20:47:14 |     2. 2e clic sur Option1 → la case est décochée</span>
+20:47:14 |       ✓ l.87 assert not option1.is_selected()
+20:47:14 |       ✓ l.91 assert option1.is_selected()
+20:47:14 |       ✓ l.95 assert not option1.is_selected()
+<span class="p">20:47:14 | TC-F1-03: ✅ PASS (2420 ms)</span></div>
+        </section><section class="page">
+          <h2>4.4 TC-F1-04 · Cocher plusieurs cases</h2>
+          <table><tr><th style="width:26%">Objectif</th><td>Contrairement aux boutons radio, plusieurs cases peuvent être cochées ensemble.</td></tr>
+            <tr><th>Résultat attendu</th><td>Les trois cases sont cochées en même temps.</td></tr>
+            <tr><th>Priorité · durée</th><td>Moyenne · 2.46 s</td></tr>
+            <tr><th>Résultat</th><td><span class="badge PASS">✓ PASS</span> Toutes les vérifications sont correctes.</td></tr></table>
+          <h4>Sélecteurs utilisés dans ce cas</h4><table><tr><th>Élément</th><th class='c'>Stratégie</th><th>Sélecteur</th><th class='c'>Attente</th><th class='c'>Trouvé(s)</th><th class='c'>Ligne</th></tr><tr><td>les 3 cases</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.CSS</span></td><td class='mono'>#checkbox-example input[type=&#x27;checkbox&#x27;]</td><td class='c'>find_elements</td><td class='c'>1</td><td class='c mono'>l.108</td></tr><tr><td>bloc Checkbox Example</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.ID</span></td><td class='mono'>checkbox-example</td><td class='c'>find_element</td><td class='c'>1</td><td class='c mono'>l.111</td></tr></table>
+          <h4>Assertions exécutées</h4><table><tr><th class='c'>Ligne</th><th>Assertion</th><th>Attendu</th><th>Obtenu</th><th class='c'>Résultat</th></tr><tr><td class='c mono'>l.115</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert ==</span><br>assert len(cases) == 3</td><td class='mono'>3</td><td class='mono'>3</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr><tr><td class='c mono'>l.116</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert ==</span><br>assert etats == [True, True, True]</td><td class='mono'>[True, True, True]</td><td class='mono'>[True, True, True]</td><td class='c'><span class="badge PASS">✓ PASS</span></td></tr></table>
+          <h4>Déroulement en images</h4><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-04_01.png"><figcaption><b>Étape 1</b> · Option1, Option2 et Option3 cochées</figcaption></figure>
+          
+          <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-04_resultat.png"><figcaption><b>Capture finale</b> · verdict <span class="badge PASS">✓ PASS</span></figcaption></figure>
+          <div class="box ok"><b>Conclusion :</b> le comportement du site est conforme.</div>
+          <h4>Journal d'exécution du cas</h4><div class="log">20:47:14 | ▶ TC-F1-04 — Cocher plusieurs cases
+<span class="s">20:47:17 |     1. Option1, Option2 et Option3 cochées</span>
+20:47:17 |       ✓ l.115 assert len(cases) == 3
+20:47:17 |       ✓ l.116 assert etats == [True, True, True]
+<span class="p">20:47:17 | TC-F1-04: ✅ PASS (2455 ms)</span></div>
+        </section><section class="page">
+          <h2>4.5 TC-F1-05 · Cocher une case en cliquant sur son texte</h2>
+          <table><tr><th style="width:26%">Objectif</th><td>Sur un site accessible, cliquer sur le mot « Option2 » coche la case (règle WCAG 1.3.1).</td></tr>
+            <tr><th>Résultat attendu</th><td>La case Option2 devient cochée.</td></tr>
+            <tr><th>Priorité · durée</th><td>Moyenne · 2.34 s</td></tr>
+            <tr><th>Résultat</th><td><span class="badge FAIL">✕ FAIL</span> le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01</td></tr></table>
+          <h4>Sélecteurs utilisés dans ce cas</h4><table><tr><th>Élément</th><th class='c'>Stratégie</th><th>Sélecteur</th><th class='c'>Attente</th><th class='c'>Trouvé(s)</th><th class='c'>Ligne</th></tr><tr><td>texte « Option2 »</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.XPATH</span></td><td class='mono'>//div[@id=&#x27;checkbox-example&#x27;]//label[contains(., &#x27;Option2&#x27;)]</td><td class='c'>find_element</td><td class='c'>1</td><td class='c mono'>l.129</td></tr><tr><td>case Option2</td><td class='c'><span class='badge' style='background:#efebfd;color:#4b32b8'>By.ID</span></td><td class='mono'>checkBoxOption2</td><td class='c'>find_element</td><td class='c'>1</td><td class='c mono'>l.138</td></tr></table>
+          <h4>Assertions exécutées</h4><table><tr><th class='c'>Ligne</th><th>Assertion</th><th>Attendu</th><th>Obtenu</th><th class='c'>Résultat</th></tr><tr><td class='c mono'>l.139</td><td><span class='mono' style='color:#4b32b8;font-weight:700'>assert ==</span><br>assert cible == &quot;checkBoxOption2&quot;</td><td class='mono'>&quot;checkBoxOption2&quot;</td><td class='mono'>le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01</td><td class='c'><span class="badge FAIL">✕ FAIL</span></td></tr></table>
+          <h4>Déroulement en images</h4><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-05_01.png"><figcaption><b>Étape 1</b> · Clic sur le mot « Option2 » (pas sur la case)</figcaption></figure><figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-05_02.png"><figcaption><b>Étape 2</b> · Diagnostic : le texte pointe vers id=« benz »</figcaption></figure>
+          <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-05_erreur.png"><figcaption><b>Screenshot d’échec</b> · pris par <code>driver.save_screenshot()</code> dans le bloc <code>except</code>, comme dans le TP</figcaption></figure>
+          <figure><img src="file:///C:/Users/user/OneDrive%20-%20ESPRIT/Documents/strategie%20d%27affaires%20electroniques/TESTORA/02_Livrable_Automatisation/screenshots/F1/TC-F1-05_resultat.png"><figcaption><b>Capture finale</b> · verdict <span class="badge FAIL">✕ FAIL</span></figcaption></figure>
+          <div class="box ko"><b>Conclusion :</b> écart constaté, identique au test manuel → anomalie <b>BUG-F1-01</b>.</div>
+          <h4>Journal d'exécution du cas</h4><div class="log">20:47:17 | ▶ TC-F1-05 — Cocher une case en cliquant sur son texte
+<span class="s">20:47:19 |     1. Clic sur le mot « Option2 » (pas sur la case)</span>
+<span class="s">20:47:19 |     2. Diagnostic : le texte pointe vers id=« benz »</span>
+20:47:20 |       ✕ l.139 assert cible == &quot;checkBoxOption2&quot;
+<span class="f">20:47:20 | TC-F1-05: ❌ FAIL (2343 ms) - le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01</span>
+20:47:20 | ----------------------------------------------------------------------
+20:47:20 | Synthèse des résultats automatisés
+<span class="p">20:47:20 | Fonctionnalité                     Cas  PASS  FAIL    Taux</span>
+20:47:20 | Boutons radio et cases à cocher      5     4     1     80%
+20:47:20 | BILAN F1 : 4/5 réussis (80.0 %) en 20.3 s
+20:47:20 | Rapport : results/F1.json · captures : screenshots/F1/</div>
+        </section><section class="page"><h2>5. Mutation Lab : mes tests détectent-ils de vrais bugs ?</h2>
+          <p>TESTORA a créé des copies de la page dans lesquelles un bug a été <b>injecté volontairement</b>, puis a relancé
+          mes 5 tests sur chaque copie. Un mutant est <b>tué</b> quand au moins un de mes tests change de verdict :
+          le bug est détecté.</p>
+          <div class="kpis"><div class="kpi"><small>Mutants créés</small><b>3</b></div>
+            <div class="kpi"><small>Mutants tués</small><b>3</b></div>
+            <div class="kpi"><small>Score</small><b>100 %</b></div>
+            <div class="kpi"><small>Cas du groupe sur page corrigée</small><b>15/15</b></div></div>
+          <table><tr><th>Mutant</th><th>F</th><th>Bug injecté</th><th class='c'>Résultat</th><th>Détecté par</th></tr><tr><td class='mono nw'><b>M01</b></td><td>F1</td><td>Une case cochée ne se décoche plus</td><td class='c'><span class="badge PASS">✓ TUÉ</span></td><td class='mono'>TC-F1-03 PASS→FAIL</td></tr><tr><td class='mono nw'><b>M02</b></td><td>F1</td><td>Cliquer sur Radio1 sélectionne Radio2</td><td class='c'><span class="badge PASS">✓ TUÉ</span></td><td class='mono'>TC-F1-01 PASS→FAIL</td></tr><tr><td class='mono nw'><b>M03</b></td><td>F1</td><td>Cocher Option3 décoche les autres cases</td><td class='c'><span class="badge PASS">✓ TUÉ</span></td><td class='mono'>TC-F1-04 PASS→FAIL</td></tr></table></section><section class="page"><h2>6. Journal complet de l'exécution</h2><div class="log">20:46:59 | ======================================================================
+20:46:59 | TESTORA · F1 · Boutons radio et cases à cocher
+20:46:59 | Étudiant(e) : Lina Soussi · script : etudiant1_lina_soussi.py
+20:46:59 | ======================================================================
+20:46:59 | ▶ TC-F1-01 — Choisir un bouton radio
+<span class="s">20:47:08 |     1. Page ouverte : aucun bouton radio n&#x27;est choisi</span>
+<span class="s">20:47:08 |     2. Clic sur Radio1</span>
+20:47:09 |       ✓ l.46 assert not any(r.is_selected() for r in radios)
+20:47:09 |       ✓ l.51 assert radios[0].is_selected()
+20:47:09 |       ✓ l.52 assert choisis == [&quot;radio1&quot;]
+<span class="p">20:47:09 | TC-F1-01: ✅ PASS (9431 ms)</span>
+20:47:09 | ▶ TC-F1-02 — Un seul bouton radio à la fois
+<span class="s">20:47:11 |     1. Clic sur Radio1</span>
+<span class="s">20:47:11 |     2. Clic sur Radio3 : Radio1 doit se désélectionner</span>
+20:47:12 |       ✓ l.72 assert not radio1.is_selected()
+20:47:12 |       ✓ l.73 assert radio3.is_selected()
+<span class="p">20:47:12 | TC-F1-02: ✅ PASS (2479 ms)</span>
+20:47:12 | ▶ TC-F1-03 — Cocher puis décocher une case
+<span class="s">20:47:14 |     1. 1er clic sur Option1 → la case est cochée</span>
+<span class="s">20:47:14 |     2. 2e clic sur Option1 → la case est décochée</span>
+20:47:14 |       ✓ l.87 assert not option1.is_selected()
+20:47:14 |       ✓ l.91 assert option1.is_selected()
+20:47:14 |       ✓ l.95 assert not option1.is_selected()
+<span class="p">20:47:14 | TC-F1-03: ✅ PASS (2420 ms)</span>
+20:47:14 | ▶ TC-F1-04 — Cocher plusieurs cases
+<span class="s">20:47:17 |     1. Option1, Option2 et Option3 cochées</span>
+20:47:17 |       ✓ l.115 assert len(cases) == 3
+20:47:17 |       ✓ l.116 assert etats == [True, True, True]
+<span class="p">20:47:17 | TC-F1-04: ✅ PASS (2455 ms)</span>
+20:47:17 | ▶ TC-F1-05 — Cocher une case en cliquant sur son texte
+<span class="s">20:47:19 |     1. Clic sur le mot « Option2 » (pas sur la case)</span>
+<span class="s">20:47:19 |     2. Diagnostic : le texte pointe vers id=« benz »</span>
+20:47:20 |       ✕ l.139 assert cible == &quot;checkBoxOption2&quot;
+<span class="f">20:47:20 | TC-F1-05: ❌ FAIL (2343 ms) - le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01</span>
+20:47:20 | ----------------------------------------------------------------------
+20:47:20 | Synthèse des résultats automatisés
+<span class="p">20:47:20 | Fonctionnalité                     Cas  PASS  FAIL    Taux</span>
+20:47:20 | Boutons radio et cases à cocher      5     4     1     80%
+20:47:20 | BILAN F1 : 4/5 réussis (80.0 %) en 20.3 s
+20:47:20 | Rapport : results/F1.json · captures : screenshots/F1/</div>
+      <h2 style="margin-top:18pt">7. Code source commenté</h2>
+      <p class="muted">Fichier etudiant1_lina_soussi.py — écrit et exécuté dans Visual Studio Code.</p>
+      <div class="code"><span class="s">&quot;&quot;</span>&quot;
+TESTORA · Étudiante 1 : Lina Soussi
+F1 — Boutons radio et cases à cocher
+====================================
+Site testé : https://rahulshettyacademy.com/AutomationPractice/
+
+Écrit comme le TP « Automatisation des tests avec Selenium » du cours :
+find_element(s) + By, is_selected(), assert, ✅ PASS / ❌ FAIL,
+driver.save_screenshot() uniquement en cas d&#x27;échec (<span class="k">try</span>/<span class="k">except</span>),
+time.sleep(2) puis driver.quit() à la fin.
+<span class="s">&quot;&quot;</span>&quot;
+
+<span class="c"># 1. Importer les librairies nécessaires</span>
+<span class="k">import</span> os
+<span class="k">import</span> sys
+<span class="k">import</span> time
+
+<span class="k">from</span> selenium <span class="k">import</span> webdriver
+<span class="k">from</span> selenium.webdriver.common.action_chains <span class="k">import</span> ActionChains
+<span class="k">from</span> selenium.webdriver.common.by <span class="k">import</span> By
+<span class="k">from</span> selenium.webdriver.support <span class="k">import</span> expected_conditions as EC
+<span class="k">from</span> selenium.webdriver.support.ui <span class="k">import</span> WebDriverWait
+
+<span class="k">from</span> testora <span class="k">import</span> Rapport      # captures d&#x27;étapes + journal + rapport JSON (aucun test dedans)
+
+URL = os.environ.get(<span class="s">&quot;TESTORA_URL&quot;</span>, <span class="s">&quot;https://rahulshettyacademy.com/AutomationPractice/&quot;</span>)
+
+<span class="c"># 2. Ouvrir le navigateur</span>
+options = webdriver.ChromeOptions()
+options.add_argument(<span class="s">&quot;--window-size=1366,900&quot;</span>)
+<span class="k">if</span> <span class="s">&quot;--headless&quot;</span> <span class="k">in</span> sys.argv:                     # sans fenêtre (utilisé par le Mutation Lab)
+    options.add_argument(<span class="s">&quot;--headless=new&quot;</span>)
+driver = webdriver.Chrome(options=options)
+wait = WebDriverWait(driver, 10)                 # attente explicite : 10 s maximum
+rapport = Rapport(driver, <span class="s">&quot;F1&quot;</span>, <span class="s">&quot;Boutons radio et cases à cocher&quot;</span>, <span class="s">&quot;Lina Soussi&quot;</span>, __file__, URL)
+
+
+<span class="c"># ---------------------------------------------------------------------------</span>
+<span class="c"># TC-F1-01 : Choisir un bouton radio</span>
+<span class="c"># ---------------------------------------------------------------------------</span>
+rapport.debut(<span class="s">&quot;TC-F1-01&quot;</span>, <span class="s">&quot;Choisir un bouton radio&quot;</span>, <span class="s">&quot;Haute&quot;</span>)
+<span class="k">try</span>:
+    driver.get(URL)
+    radios = driver.find_elements(By.CSS_SELECTOR, <span class="s">&quot;input[name=&#x27;radioButton&#x27;]&quot;</span>)   # les 3 boutons radio
+    rapport.capture(<span class="s">&quot;Page ouverte : aucun bouton radio n&#x27;est choisi&quot;</span>, radios[0])
+    assert <span class="k">not</span> any(r.is_selected() <span class="k">for</span> r <span class="k">in</span> radios), <span class="s">&quot;un bouton est déjà choisi au départ&quot;</span>
+
+    radios[0].click()
+    rapport.capture(<span class="s">&quot;Clic sur Radio1&quot;</span>, radios[0])
+    choisis = [r.get_attribute(<span class="s">&quot;value&quot;</span>) <span class="k">for</span> r <span class="k">in</span> radios <span class="k">if</span> r.is_selected()]
+    assert radios[0].is_selected(), <span class="s">&quot;Radio1 n&#x27;est pas sélectionné&quot;</span>
+    assert choisis == [<span class="s">&quot;radio1&quot;</span>], f<span class="s">&quot;boutons choisis : {choisis}&quot;</span>
+    rapport.reussi()                                                  # TC-F1-01: ✅ PASS
+<span class="k">except</span> Exception as erreur:
+    driver.save_screenshot(rapport.capture_erreur())                  # screenshot seulement si échec
+    rapport.echoue(erreur)                                            # TC-F1-01: ❌ FAIL
+
+
+<span class="c"># ---------------------------------------------------------------------------</span>
+<span class="c"># TC-F1-02 : Un seul bouton radio à la fois</span>
+<span class="c"># ---------------------------------------------------------------------------</span>
+rapport.debut(<span class="s">&quot;TC-F1-02&quot;</span>, <span class="s">&quot;Un seul bouton radio à la fois&quot;</span>, <span class="s">&quot;Haute&quot;</span>)
+<span class="k">try</span>:
+    driver.get(URL)
+    radio1 = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, <span class="s">&quot;input[value=&#x27;radio1&#x27;]&quot;</span>)))  # Radio1
+    radio3 = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, <span class="s">&quot;input[value=&#x27;radio3&#x27;]&quot;</span>)))  # Radio3
+    radio1.click()
+    rapport.capture(<span class="s">&quot;Clic sur Radio1&quot;</span>, radio1)
+    radio3.click()
+    rapport.capture(<span class="s">&quot;Clic sur Radio3 : Radio1 doit se désélectionner&quot;</span>, radio3)
+
+    assert <span class="k">not</span> radio1.is_selected(), <span class="s">&quot;Radio1 est resté sélectionné&quot;</span>
+    assert radio3.is_selected(), <span class="s">&quot;Radio3 n&#x27;est pas sélectionné&quot;</span>
+    rapport.reussi()
+<span class="k">except</span> Exception as erreur:
+    driver.save_screenshot(rapport.capture_erreur())
+    rapport.echoue(erreur)
+
+
+<span class="c"># ---------------------------------------------------------------------------</span>
+<span class="c"># TC-F1-03 : Cocher puis décocher une case</span>
+<span class="c"># ---------------------------------------------------------------------------</span>
+rapport.debut(<span class="s">&quot;TC-F1-03&quot;</span>, <span class="s">&quot;Cocher puis décocher une case&quot;</span>, <span class="s">&quot;Haute&quot;</span>)
+<span class="k">try</span>:
+    driver.get(URL)
+    option1 = wait.until(EC.element_to_be_clickable((By.ID, <span class="s">&quot;checkBoxOption1&quot;</span>)))   # case Option1
+    assert <span class="k">not</span> option1.is_selected(), <span class="s">&quot;Option1 est déjà cochée au départ&quot;</span>
+
+    option1.click()
+    rapport.capture(<span class="s">&quot;1er clic sur Option1 → la case est cochée&quot;</span>, option1)
+    assert option1.is_selected(), <span class="s">&quot;Option1 ne se coche pas&quot;</span>
+
+    option1.click()
+    rapport.capture(<span class="s">&quot;2e clic sur Option1 → la case est décochée&quot;</span>, option1)
+    assert <span class="k">not</span> option1.is_selected(), <span class="s">&quot;Option1 ne se décoche pas&quot;</span>
+    rapport.reussi()
+<span class="k">except</span> Exception as erreur:
+    driver.save_screenshot(rapport.capture_erreur())
+    rapport.echoue(erreur)
+
+
+<span class="c"># ---------------------------------------------------------------------------</span>
+<span class="c"># TC-F1-04 : Cocher plusieurs cases</span>
+<span class="c"># ---------------------------------------------------------------------------</span>
+rapport.debut(<span class="s">&quot;TC-F1-04&quot;</span>, <span class="s">&quot;Cocher plusieurs cases&quot;</span>, <span class="s">&quot;Moyenne&quot;</span>)
+<span class="k">try</span>:
+    driver.get(URL)
+    cases = driver.find_elements(By.CSS_SELECTOR, <span class="s">&quot;#checkbox-example input[type=&#x27;checkbox&#x27;]&quot;</span>)  # les 3 cases
+    <span class="k">for</span> case <span class="k">in</span> cases:
+        case.click()
+    bloc = driver.find_element(By.ID, <span class="s">&quot;checkbox-example&quot;</span>)                                     # bloc Checkbox Example
+    rapport.capture(<span class="s">&quot;Option1, Option2 et Option3 cochées&quot;</span>, bloc)
+
+    etats = [case.is_selected() <span class="k">for</span> case <span class="k">in</span> cases]
+    assert len(cases) == 3, f<span class="s">&quot;{len(cases)} cases trouvées&quot;</span>
+    assert etats == [<span class="k">True</span>, <span class="k">True</span>, <span class="k">True</span>], f<span class="s">&quot;états des cases : {etats}&quot;</span>
+    rapport.reussi()
+<span class="k">except</span> Exception as erreur:
+    driver.save_screenshot(rapport.capture_erreur())
+    rapport.echoue(erreur)
+
+
+<span class="c"># ---------------------------------------------------------------------------</span>
+<span class="c"># TC-F1-05 : Cocher une case en cliquant sur son texte</span>
+<span class="c"># ---------------------------------------------------------------------------</span>
+rapport.debut(<span class="s">&quot;TC-F1-05&quot;</span>, <span class="s">&quot;Cocher une case en cliquant sur son texte&quot;</span>, <span class="s">&quot;Moyenne&quot;</span>)
+<span class="k">try</span>:
+    driver.get(URL)
+    label = driver.find_element(By.XPATH, <span class="s">&quot;//div[@id=&#x27;checkbox-example&#x27;]//label[contains(., &#x27;Option2&#x27;)]&quot;</span>)  # texte « Option2 »
+    driver.execute_script(<span class="s">&quot;arguments[0].scrollIntoView({block:&#x27;center&#x27;});&quot;</span>, label)
+<span class="c">    # Selenium clique au centre de l&#x27;élément : on vise la FIN du mot « Option2 »,</span>
+<span class="c">    # comme un utilisateur qui clique sur le texte et pas sur la case.</span>
+    ActionChains(driver).move_to_element_with_offset(label, label.size[<span class="s">&quot;width&quot;</span>] // 2 - 4, 0).click().perform()
+    rapport.capture(<span class="s">&quot;Clic sur le mot « Option2 » (pas sur la case)&quot;</span>, label)
+
+    cible = label.get_attribute(<span class="s">&quot;<span class="k">for</span>&quot;</span>)             # id de la case reliée au texte
+    rapport.capture(f<span class="s">&quot;Diagnostic : le texte pointe vers id=« {cible} »&quot;</span>, label)
+    option2 = driver.find_element(By.ID, <span class="s">&quot;checkBoxOption2&quot;</span>)                     # case Option2
+    assert cible == <span class="s">&quot;checkBoxOption2&quot;</span>, f<span class="s">&quot;le texte pointe vers « {cible} » au lieu de « checkBoxOption2 » → BUG-F1-01&quot;</span>
+    assert option2.is_selected(), <span class="s">&quot;Option2 n&#x27;est pas cochée après le clic sur son texte&quot;</span>
+    rapport.reussi()
+<span class="k">except</span> Exception as erreur:
+    driver.save_screenshot(rapport.capture_erreur())
+    rapport.echoue(erreur)
+
+
+<span class="c"># 3. Synthèse puis fermeture du navigateur</span>
+bilan = rapport.synthese()
+time.sleep(2)
+driver.quit()
+sys.exit(0 <span class="k">if</span> bilan[<span class="s">&quot;passed&quot;</span>] == bilan[<span class="s">&quot;total&quot;</span>] <span class="k">else</span> 1)</div><p class="sign">Document généré automatiquement par TESTORA Automatic Reports le 4 décembre 2026, à partir des résultats réels d'exécution (chrome 158.0.8127.37 · Selenium 4.54.0 · Python 3.13.14). Sceau TST-8B86-C331-3C95.</p></section></body></html>

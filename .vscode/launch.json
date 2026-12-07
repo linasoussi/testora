@@ -1,0 +1,55 @@
+{
+  // TESTORA · onglet « Exécuter et déboguer » (Ctrl+Shift+D) → choisir un étudiant → F5
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "F1 · Lina Soussi (boutons radio & cases)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/02_Livrable_Automatisation/etudiant1_lina_soussi.py",
+      "cwd": "${workspaceFolder}/02_Livrable_Automatisation",
+      "console": "integratedTerminal", "justMyCode": true
+    },
+    {
+      "name": "F2 · Yassmine Mouaddeb (listes déroulantes)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/02_Livrable_Automatisation/etudiant2_yassmine_mouaddeb.py",
+      "cwd": "${workspaceFolder}/02_Livrable_Automatisation",
+      "console": "integratedTerminal", "justMyCode": true
+    },
+    {
+      "name": "F3 · Wassim Loussif (alertes JavaScript)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/02_Livrable_Automatisation/etudiant3_wassim_loussif.py",
+      "cwd": "${workspaceFolder}/02_Livrable_Automatisation",
+      "console": "integratedTerminal", "justMyCode": true
+    },
+    {
+      "name": "▶ Campagne complète (3 scripts + Quality Engine)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/02_Livrable_Automatisation/run_all.py",
+      "cwd": "${workspaceFolder}/02_Livrable_Automatisation",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "⚗ Mutation Lab (bugs injectés + correctifs prouvés)",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/04_Valeur_Ajoutee_TESTORA/mutation_lab/mutation_lab.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "📄 Générer les rapports PDF",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/04_Valeur_Ajoutee_TESTORA/reports/build_reports.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "🔏 Vérifier le sceau TESTORA",
+      "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/04_Valeur_Ajoutee_TESTORA/quality_engine/verifier_sceau.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

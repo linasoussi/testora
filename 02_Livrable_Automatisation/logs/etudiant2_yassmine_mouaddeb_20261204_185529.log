@@ -1,0 +1,33 @@
+2026-12-04 18:55:29 | ======================================================================
+2026-12-04 18:55:29 | TESTORA · F2 · Listes déroulantes
+2026-12-04 18:55:29 | Étudiant(e) : Yassmine Mouaddeb · script : etudiant2_yassmine_mouaddeb.py
+2026-12-04 18:55:29 | ======================================================================
+2026-12-04 18:55:30 | ▶ TC-F2-01 — Choisir une option dans la liste simple
+2026-12-04 18:55:35 |     1. Liste au départ : « Select »
+2026-12-04 18:55:35 |       ✓ assert_equal (l.52) Valeur affichée au départ — attendu 'Select' · obtenu 'Select'
+2026-12-04 18:55:35 |     2. Choix de « Option2 » dans la liste
+2026-12-04 18:55:35 |       ✓ assert_equal (l.55) Option affichée — attendu 'Option2' · obtenu 'Option2'
+2026-12-04 18:55:35 |       ✓ assert_equal (l.56) Valeur envoyée par le formulaire — attendu 'option2' · obtenu 'option2'
+2026-12-04 18:55:35 |   PASS  TC-F2-01 (5284 ms)
+2026-12-04 18:55:35 | ▶ TC-F2-02 — Contenu de la liste simple
+2026-12-04 18:55:36 |     1. Options lues : Select, Option1, Option2, Option3
+2026-12-04 18:55:36 |       ✓ assert_equal (l.64) Nombre d'options — attendu 4 · obtenu 4
+2026-12-04 18:55:36 |       ✓ assert_equal (l.65) Options et ordre — attendu ['Select', 'Option1', 'Option2', 'Option3'] · obtenu ['Select', 'Option1', 'Option2', 'Option3']
+2026-12-04 18:55:36 |   PASS  TC-F2-02 (729 ms)
+2026-12-04 18:55:36 | ▶ TC-F2-03 — Choisir un pays avec les suggestions
+2026-12-04 18:55:38 |     1. Saisie « Tun » → suggestions : Tunisia, Wallis and Futuna Islands
+2026-12-04 18:55:38 |       ✓ assert_in (l.74) « Tunisia » fait partie des suggestions — attendu 'Tunisia' présent · obtenu 2 éléments
+2026-12-04 18:55:38 |     2. Clic sur « Tunisia »
+2026-12-04 18:55:38 |       ✓ assert_equal (l.79) Contenu du champ pays — attendu 'Tunisia' · obtenu 'Tunisia'
+2026-12-04 18:55:38 |   PASS  TC-F2-03 (1530 ms)
+2026-12-04 18:55:38 | ▶ TC-F2-04 — Pas de suggestion avec une seule lettre
+2026-12-04 18:55:40 |     1. Saisie « a », 1,5 s plus tard : 0 suggestion(s)
+2026-12-04 18:55:40 |       ✓ assert_equal (l.93) Nombre de suggestions pour une seule lettre — attendu 0 · obtenu 0
+2026-12-04 18:55:40 |   PASS  TC-F2-04 (2282 ms)
+2026-12-04 18:55:40 | ▶ TC-F2-05 — 10 suggestions au maximum
+2026-12-04 18:55:42 |     1. Saisie « an » → 86 suggestions affichées
+2026-12-04 18:55:42 |       ✕ assert_less_equal (l.102) Nombre de suggestions affichées (maxResults) → BUG-F2-01 — attendu ≤ 10 · obtenu 86
+2026-12-04 18:55:42 |   FAIL  TC-F2-05 (1690 ms) — Nombre de suggestions affichées (maxResults) → BUG-F2-01 — attendu : ≤ 10 · obtenu : 86
+2026-12-04 18:55:44 | ----------------------------------------------------------------------
+2026-12-04 18:55:44 | BILAN F2 : 4/5 réussis (80.0 %) en 14.3 s
+2026-12-04 18:55:44 | Rapport : results/F2.json · captures : screenshots/F2/

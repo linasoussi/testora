@@ -1,0 +1,297 @@
+{
+  "feature_id": "F2",
+  "feature_name": "Listes déroulantes",
+  "student": "Yassmine Mouaddeb",
+  "script": "etudiant2_yassmine_mouaddeb.py",
+  "url": "https://rahulshettyacademy.com/AutomationPractice/",
+  "executed_at": "2026-12-04T21:00:56",
+  "run_id": "F2-20261204_210027",
+  "log_file": "logs/etudiant2_yassmine_mouaddeb_20261204_210027.log",
+  "environment": {
+    "browser": "chrome 158.0.8127.37",
+    "selenium": "4.54.0",
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "viewport": "1366×900"
+  },
+  "total": 5,
+  "passed": 4,
+  "failed": 1,
+  "errors": 0,
+  "pass_rate": 80.0,
+  "duration_ms": 28725,
+  "cases": [
+    {
+      "id": "TC-F2-01",
+      "title": "Choisir une option dans la liste simple",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 13718,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Liste au départ : « Select »",
+          "screenshot": "screenshots/F2/TC-F2-01_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Choix de « Option2 » dans la liste",
+          "screenshot": "screenshots/F2/TC-F2-01_02.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert dropdown.first_selected_option.text == \"Select\"",
+          "expected": "\"Select\"",
+          "actual": "\"Select\"",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 55,
+          "code": "dropdown.first_selected_option.text == \"Select\""
+        },
+        {
+          "kind": "assert ==",
+          "label": "assert dropdown.first_selected_option.text == \"Option2\"",
+          "expected": "\"Option2\"",
+          "actual": "\"Option2\"",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 59,
+          "code": "dropdown.first_selected_option.text == \"Option2\""
+        },
+        {
+          "kind": "assert ==",
+          "label": "assert element.get_attribute(\"value\") == \"option2\"",
+          "expected": "\"option2\"",
+          "actual": "\"option2\"",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 60,
+          "code": "element.get_attribute(\"value\") == \"option2\""
+        }
+      ],
+      "selectors": [
+        {
+          "name": "liste « Dropdown Example »",
+          "by": "id",
+          "value": "dropdown-class-example",
+          "wait": "find_element",
+          "line": 52,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F2/TC-F2-01_resultat.png"
+    },
+    {
+      "id": "TC-F2-02",
+      "title": "Contenu de la liste simple",
+      "priority": "Moyenne",
+      "status": "PASS",
+      "duration_ms": 2280,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Options lues : Select, Option1, Option2, Option3",
+          "screenshot": "screenshots/F2/TC-F2-02_01.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert len(options_lues) == 4",
+          "expected": "4",
+          "actual": "4",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 77,
+          "code": "len(options_lues) == 4"
+        },
+        {
+          "kind": "assert ==",
+          "label": "assert options_lues == [\"Select\", \"Option1\", \"Option2\", \"Option3\"]",
+          "expected": "[\"Select\", \"Option1\", \"Option2\", \"Option3\"]",
+          "actual": "[\"Select\", \"Option1\", \"Option2\", \"Option3\"]",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 78,
+          "code": "options_lues == [\"Select\", \"Option1\", \"Option2\", \"Option3\"]"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "liste « Dropdown Example »",
+          "by": "id",
+          "value": "dropdown-class-example",
+          "wait": "find_element",
+          "line": 73,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F2/TC-F2-02_resultat.png"
+    },
+    {
+      "id": "TC-F2-03",
+      "title": "Choisir un pays avec les suggestions",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 3507,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie « Tun » → suggestions : Tunisia, Wallis and Futuna Islands",
+          "screenshot": "screenshots/F2/TC-F2-03_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur « Tunisia »",
+          "screenshot": "screenshots/F2/TC-F2-03_02.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert in",
+          "label": "assert \"Tunisia\" in trouves",
+          "expected": "\"Tunisia\" présent",
+          "actual": "\"Tunisia\" présent",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 96,
+          "code": "\"Tunisia\" in trouves"
+        },
+        {
+          "kind": "assert ==",
+          "label": "assert pays.get_attribute(\"value\") == \"Tunisia\"",
+          "expected": "\"Tunisia\"",
+          "actual": "\"Tunisia\"",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 102,
+          "code": "pays.get_attribute(\"value\") == \"Tunisia\""
+        }
+      ],
+      "selectors": [
+        {
+          "name": "suggestions de pays",
+          "by": "css selector",
+          "value": "ul.ui-autocomplete li.ui-menu-item",
+          "wait": "find_elements",
+          "line": 40,
+          "found": 1
+        },
+        {
+          "name": "champ pays",
+          "by": "id",
+          "value": "autocomplete",
+          "wait": "EC.element_to_be_clickable",
+          "line": 91,
+          "found": 1
+        },
+        {
+          "name": "suggestion « Tunisia »",
+          "by": "xpath",
+          "value": "//ul[contains(@class,'ui-autocomplete')]//li[normalize-space(.)='Tunisia']",
+          "wait": "EC.element_to_be_clickable",
+          "line": 99,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F2/TC-F2-03_resultat.png"
+    },
+    {
+      "id": "TC-F2-04",
+      "title": "Pas de suggestion avec une seule lettre",
+      "priority": "Basse",
+      "status": "PASS",
+      "duration_ms": 4532,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie « a », 1,5 s plus tard : 0 suggestion(s)",
+          "screenshot": "screenshots/F2/TC-F2-04_01.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert nb == 0",
+          "expected": "0",
+          "actual": "0",
+          "ok": true,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 125,
+          "code": "nb == 0"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "suggestions de pays",
+          "by": "css selector",
+          "value": "ul.ui-autocomplete li.ui-menu-item",
+          "wait": "find_elements",
+          "line": 40,
+          "found": 1
+        },
+        {
+          "name": "champ pays",
+          "by": "id",
+          "value": "autocomplete",
+          "wait": "EC.element_to_be_clickable",
+          "line": 115,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F2/TC-F2-04_resultat.png"
+    },
+    {
+      "id": "TC-F2-05",
+      "title": "10 suggestions au maximum",
+      "priority": "Moyenne",
+      "status": "FAIL",
+      "duration_ms": 3268,
+      "message": "86 suggestions affichées au lieu de 10 maximum → BUG-F2-01",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Saisie « an » → 86 suggestions affichées",
+          "screenshot": "screenshots/F2/TC-F2-05_01.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert <=",
+          "label": "assert nb <= 10",
+          "expected": "≤ 10",
+          "actual": "86 suggestions affichées au lieu de 10 maximum → BUG-F2-01",
+          "ok": false,
+          "file": "etudiant2_yassmine_mouaddeb.py",
+          "line": 143,
+          "code": "nb <= 10"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "suggestions de pays",
+          "by": "css selector",
+          "value": "ul.ui-autocomplete li.ui-menu-item",
+          "wait": "find_elements",
+          "line": 40,
+          "found": 1
+        },
+        {
+          "name": "champ pays",
+          "by": "id",
+          "value": "autocomplete",
+          "wait": "EC.element_to_be_clickable",
+          "line": 138,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F2/TC-F2-05_resultat.png"
+    }
+  ]
+}

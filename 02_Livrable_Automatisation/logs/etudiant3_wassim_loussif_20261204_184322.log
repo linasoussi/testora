@@ -1,0 +1,29 @@
+2026-12-04 18:43:22 | ======================================================================
+2026-12-04 18:43:22 | TESTORA · F3 · Alertes JavaScript
+2026-12-04 18:43:22 | Étudiant(e) : Wassim Loussif · script : etudiant3_wassim_loussif.py
+2026-12-04 18:43:22 | ======================================================================
+2026-12-04 18:43:37 | ▶ TC-F3-01 — Alerte avec le nom saisi
+2026-12-04 18:43:47 |     1. Saisie du nom : « TESTORA »
+2026-12-04 18:43:47 |     2. Clic sur le bouton « Alert »
+2026-12-04 18:43:48 |     3. Fenêtre alert() : « Hello TESTORA, share this practice page and share your knowledge » → clic sur OK
+2026-12-04 18:43:48 |   PASS  TC-F3-01 (10539 ms)
+2026-12-04 18:43:48 | ▶ TC-F3-02 — Confirmer avec OK
+2026-12-04 18:43:56 |     1. Saisie du nom : « QA Team »
+2026-12-04 18:43:56 |     2. Clic sur le bouton « Confirm »
+2026-12-04 18:43:57 |     3. Fenêtre confirm() : « Hello QA Team, Are you sure you want to confirm? » → clic sur OK
+2026-12-04 18:43:57 |   PASS  TC-F3-02 (8828 ms)
+2026-12-04 18:43:57 | ▶ TC-F3-03 — Annuler la confirmation
+2026-12-04 18:43:59 |     1. Saisie du nom : « Cancel Case »
+2026-12-04 18:43:59 |     2. Clic sur le bouton « Confirm »
+2026-12-04 18:43:59 |     3. Fenêtre confirm() : « Hello Cancel Case, Are you sure you want to confirm? » → clic sur Annuler
+2026-12-04 18:43:59 |     4. La page répond toujours : Radio2 est sélectionné
+2026-12-04 18:44:00 |   PASS  TC-F3-03 (2647 ms)
+2026-12-04 18:44:00 | ▶ TC-F3-04 — Le champ se vide après l'alerte
+2026-12-04 18:44:02 |     (capture impossible : NoSuchWindowException)
+2026-12-04 18:44:02 |   ERROR TC-F3-04 (2504 ms) — NoSuchWindowException: Message: no such window: target window already closed
+2026-12-04 18:44:02 | ▶ TC-F3-05 — Alerte sans nom
+2026-12-04 18:44:02 |     (capture impossible : NoSuchWindowException)
+2026-12-04 18:44:02 |   ERROR TC-F3-05 (4 ms) — NoSuchWindowException: Message: no such window: target window already closed
+2026-12-04 18:44:04 | ----------------------------------------------------------------------
+2026-12-04 18:44:04 | BILAN F3 : 3/5 réussis (60.0 %) en 27.2 s
+2026-12-04 18:44:04 | Rapport : results/F3.json · captures : screenshots/F3/

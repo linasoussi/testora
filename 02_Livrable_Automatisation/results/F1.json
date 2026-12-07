@@ -1,0 +1,319 @@
+{
+  "feature_id": "F1",
+  "feature_name": "Boutons radio et cases à cocher",
+  "student": "Lina Soussi",
+  "script": "etudiant1_lina_soussi.py",
+  "url": "https://rahulshettyacademy.com/AutomationPractice/",
+  "executed_at": "2026-12-04T20:47:20",
+  "run_id": "F1-20261204_204659",
+  "log_file": "logs/etudiant1_lina_soussi_20261204_204659.log",
+  "environment": {
+    "browser": "chrome 158.0.8127.37",
+    "selenium": "4.54.0",
+    "python": "3.13.14",
+    "os": "Windows 11",
+    "viewport": "1366×900"
+  },
+  "total": 5,
+  "passed": 4,
+  "failed": 1,
+  "errors": 0,
+  "pass_rate": 80.0,
+  "duration_ms": 20324,
+  "cases": [
+    {
+      "id": "TC-F1-01",
+      "title": "Choisir un bouton radio",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 9431,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Page ouverte : aucun bouton radio n'est choisi",
+          "screenshot": "screenshots/F1/TC-F1-01_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur Radio1",
+          "screenshot": "screenshots/F1/TC-F1-01_02.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert not",
+          "label": "assert not any(r.is_selected() for r in radios)",
+          "expected": "False",
+          "actual": "False",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 46,
+          "code": "not any(r.is_selected() for r in radios)"
+        },
+        {
+          "kind": "assert vrai",
+          "label": "assert radios[0].is_selected()",
+          "expected": "True",
+          "actual": "True",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 51,
+          "code": "radios[0].is_selected()"
+        },
+        {
+          "kind": "assert ==",
+          "label": "assert choisis == [\"radio1\"]",
+          "expected": "[\"radio1\"]",
+          "actual": "[\"radio1\"]",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 52,
+          "code": "choisis == [\"radio1\"]"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "les 3 boutons radio",
+          "by": "css selector",
+          "value": "input[name='radioButton']",
+          "wait": "find_elements",
+          "line": 44,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F1/TC-F1-01_resultat.png"
+    },
+    {
+      "id": "TC-F1-02",
+      "title": "Un seul bouton radio à la fois",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 2479,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Clic sur Radio1",
+          "screenshot": "screenshots/F1/TC-F1-02_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Clic sur Radio3 : Radio1 doit se désélectionner",
+          "screenshot": "screenshots/F1/TC-F1-02_02.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert not",
+          "label": "assert not radio1.is_selected()",
+          "expected": "False",
+          "actual": "False",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 72,
+          "code": "not radio1.is_selected()"
+        },
+        {
+          "kind": "assert vrai",
+          "label": "assert radio3.is_selected()",
+          "expected": "True",
+          "actual": "True",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 73,
+          "code": "radio3.is_selected()"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "Radio1",
+          "by": "css selector",
+          "value": "input[value='radio1']",
+          "wait": "EC.element_to_be_clickable",
+          "line": 65,
+          "found": 1
+        },
+        {
+          "name": "Radio3",
+          "by": "css selector",
+          "value": "input[value='radio3']",
+          "wait": "EC.element_to_be_clickable",
+          "line": 66,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F1/TC-F1-02_resultat.png"
+    },
+    {
+      "id": "TC-F1-03",
+      "title": "Cocher puis décocher une case",
+      "priority": "Haute",
+      "status": "PASS",
+      "duration_ms": 2420,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "1er clic sur Option1 → la case est cochée",
+          "screenshot": "screenshots/F1/TC-F1-03_01.png"
+        },
+        {
+          "n": 2,
+          "text": "2e clic sur Option1 → la case est décochée",
+          "screenshot": "screenshots/F1/TC-F1-03_02.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert not",
+          "label": "assert not option1.is_selected()",
+          "expected": "False",
+          "actual": "False",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 87,
+          "code": "not option1.is_selected()"
+        },
+        {
+          "kind": "assert vrai",
+          "label": "assert option1.is_selected()",
+          "expected": "True",
+          "actual": "True",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 91,
+          "code": "option1.is_selected()"
+        },
+        {
+          "kind": "assert not",
+          "label": "assert not option1.is_selected()",
+          "expected": "False",
+          "actual": "False",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 95,
+          "code": "not option1.is_selected()"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "case Option1",
+          "by": "id",
+          "value": "checkBoxOption1",
+          "wait": "EC.element_to_be_clickable",
+          "line": 86,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F1/TC-F1-03_resultat.png"
+    },
+    {
+      "id": "TC-F1-04",
+      "title": "Cocher plusieurs cases",
+      "priority": "Moyenne",
+      "status": "PASS",
+      "duration_ms": 2455,
+      "message": "",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Option1, Option2 et Option3 cochées",
+          "screenshot": "screenshots/F1/TC-F1-04_01.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert len(cases) == 3",
+          "expected": "3",
+          "actual": "3",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 115,
+          "code": "len(cases) == 3"
+        },
+        {
+          "kind": "assert ==",
+          "label": "assert etats == [True, True, True]",
+          "expected": "[True, True, True]",
+          "actual": "[True, True, True]",
+          "ok": true,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 116,
+          "code": "etats == [True, True, True]"
+        }
+      ],
+      "selectors": [
+        {
+          "name": "les 3 cases",
+          "by": "css selector",
+          "value": "#checkbox-example input[type='checkbox']",
+          "wait": "find_elements",
+          "line": 108,
+          "found": 1
+        },
+        {
+          "name": "bloc Checkbox Example",
+          "by": "id",
+          "value": "checkbox-example",
+          "wait": "find_element",
+          "line": 111,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F1/TC-F1-04_resultat.png"
+    },
+    {
+      "id": "TC-F1-05",
+      "title": "Cocher une case en cliquant sur son texte",
+      "priority": "Moyenne",
+      "status": "FAIL",
+      "duration_ms": 2343,
+      "message": "le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01",
+      "steps": [
+        {
+          "n": 1,
+          "text": "Clic sur le mot « Option2 » (pas sur la case)",
+          "screenshot": "screenshots/F1/TC-F1-05_01.png"
+        },
+        {
+          "n": 2,
+          "text": "Diagnostic : le texte pointe vers id=« benz »",
+          "screenshot": "screenshots/F1/TC-F1-05_02.png"
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "assert ==",
+          "label": "assert cible == \"checkBoxOption2\"",
+          "expected": "\"checkBoxOption2\"",
+          "actual": "le texte pointe vers « benz » au lieu de « checkBoxOption2 » → BUG-F1-01",
+          "ok": false,
+          "file": "etudiant1_lina_soussi.py",
+          "line": 139,
+          "code": "cible == \"checkBoxOption2\""
+        }
+      ],
+      "selectors": [
+        {
+          "name": "texte « Option2 »",
+          "by": "xpath",
+          "value": "//div[@id='checkbox-example']//label[contains(., 'Option2')]",
+          "wait": "find_element",
+          "line": 129,
+          "found": 1
+        },
+        {
+          "name": "case Option2",
+          "by": "id",
+          "value": "checkBoxOption2",
+          "wait": "find_element",
+          "line": 138,
+          "found": 1
+        }
+      ],
+      "final_screenshot": "screenshots/F1/TC-F1-05_resultat.png"
+    }
+  ]
+}

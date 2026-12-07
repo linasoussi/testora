@@ -1,0 +1,293 @@
+{
+  "generated_at": "2026-12-04T20:59:38",
+  "duration_s": 676,
+  "control": {
+    "identical_to_online": true,
+    "verdicts": {
+      "F1": {
+        "TC-F1-01": "PASS",
+        "TC-F1-02": "PASS",
+        "TC-F1-03": "PASS",
+        "TC-F1-04": "PASS",
+        "TC-F1-05": "FAIL"
+      },
+      "F2": {
+        "TC-F2-01": "PASS",
+        "TC-F2-02": "PASS",
+        "TC-F2-03": "PASS",
+        "TC-F2-04": "PASS",
+        "TC-F2-05": "FAIL"
+      },
+      "F3": {
+        "TC-F3-01": "PASS",
+        "TC-F3-02": "PASS",
+        "TC-F3-03": "PASS",
+        "TC-F3-04": "PASS",
+        "TC-F3-05": "FAIL"
+      }
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "feature": "F1",
+      "title": "Une case cochée ne se décoche plus",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F1-03",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "Option1 ne se décoche pas"
+        }
+      ],
+      "js": "document.querySelectorAll('#checkbox-example input').forEach(cb => cb.addEventListener('click', e => { if (!cb.checked) e.preventDefault(); }));"
+    },
+    {
+      "id": "M02",
+      "feature": "F1",
+      "title": "Cliquer sur Radio1 sélectionne Radio2",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F1-01",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "Radio1 n'est pas sélectionné"
+        }
+      ],
+      "js": "const r = document.querySelectorAll(\"input[name='radioButton']\"); r[0].addEventListener('click', e => { e.preventDefault(); setTimeout(() => { r[1].checked = true; }, 0); });"
+    },
+    {
+      "id": "M03",
+      "feature": "F1",
+      "title": "Cocher Option3 décoche les autres cases",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F1-04",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "états des cases : [False, False, True]"
+        }
+      ],
+      "js": "const c = document.querySelectorAll('#checkbox-example input'); c[2].addEventListener('change', () => { c[0].checked = false; c[1].checked = false; });"
+    },
+    {
+      "id": "M04",
+      "feature": "F2",
+      "title": "L'option « Option2 » est renommée « Option 2 »",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F2-01",
+          "before": "PASS",
+          "after": "ERROR",
+          "message": "NoSuchElementException: Message: Could not locate element with visible text: Option2; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception"
+        },
+        {
+          "case": "TC-F2-02",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "options : ['Select', 'Option1', 'Option 2', 'Option3']"
+        }
+      ],
+      "js": "document.querySelector(\"#dropdown-class-example option[value='option2']\").text = 'Option 2';"
+    },
+    {
+      "id": "M05",
+      "feature": "F2",
+      "title": "Les suggestions apparaissent dès la 1re lettre",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F2-04",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "206 suggestions pour une seule lettre"
+        }
+      ],
+      "js": "$('#autocomplete').autocomplete('option', 'minLength', 1);"
+    },
+    {
+      "id": "M06",
+      "feature": "F2",
+      "title": "« Tunisia » a disparu de la liste des pays",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F2-03",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "suggestions : ['Wallis and Futuna Islands']"
+        }
+      ],
+      "js": "const s = $('#autocomplete').autocomplete('option', 'source'); $('#autocomplete').autocomplete('option', 'source', s.filter(x => x !== 'Tunisia'));"
+    },
+    {
+      "id": "M07",
+      "feature": "F3",
+      "title": "Faute de frappe dans le message d'alerte (« Helo »)",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F3-01",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "message : Helo TESTORA, share this practice page and share your knowledge"
+        },
+        {
+          "case": "TC-F3-05",
+          "before": "FAIL",
+          "after": "PASS",
+          "message": ""
+        }
+      ],
+      "js": "window.displayAlert = function () { var v = document.getElementById('name').value; alert('Helo ' + v + ', share this practice page and share your knowledge'); document.getElementById('name').value = ''; };"
+    },
+    {
+      "id": "M08",
+      "feature": "F3",
+      "title": "Le champ nom n'est plus vidé après l'alerte",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F3-04",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "le champ contient encore « Reset »"
+        }
+      ],
+      "js": "window.displayAlert = function () { var v = document.getElementById('name').value; alert('Hello ' + v + ', share this practice page and share your knowledge'); };"
+    },
+    {
+      "id": "M09",
+      "feature": "F3",
+      "title": "Après « Annuler », la page est bloquée par un calque invisible",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F3-03",
+          "before": "PASS",
+          "after": "ERROR",
+          "message": "ElementClickInterceptedException: Message: element click intercepted: Element <input value=\"radio2\" name=\"radioButton\" class=\"radioButton\" type=\"radio\"> is not clickable at point (29, 327). Other element would receive the click: <div style=\"position: fixed; inset: 0px; z-index: 99999;\"></div>"
+        }
+      ],
+      "js": "window.displayConfirm = function () { var v = document.getElementById('name').value; if (!confirm('Hello ' + v + ', Are you sure you want to confirm?')) { var d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99999'; document.body.appendChild(d); } document.getElementById('name').value = ''; };"
+    },
+    {
+      "id": "M10",
+      "feature": "F3",
+      "title": "La confirmation affiche le texte de l'alerte",
+      "note": "",
+      "killed": true,
+      "killed_by": [
+        {
+          "case": "TC-F3-02",
+          "before": "PASS",
+          "after": "FAIL",
+          "message": "message : Hello QA Team, share this practice page and share your knowledge"
+        }
+      ],
+      "js": "window.displayConfirm = function () { var v = document.getElementById('name').value; confirm('Hello ' + v + ', share this practice page and share your knowledge'); document.getElementById('name').value = ''; };"
+    },
+    {
+      "id": "M11",
+      "feature": "F3",
+      "title": "Couleur du bouton « Alert » modifiée (changement purement visuel)",
+      "note": "Mutant témoin : nos tests vérifient le comportement, pas l'apparence. Sa survie est attendue.",
+      "killed": false,
+      "killed_by": [],
+      "js": "document.getElementById('alertbtn').style.background = 'crimson';"
+    }
+  ],
+  "score": {
+    "killed": 10,
+    "total": 11,
+    "percent": 90.9,
+    "by_feature": {
+      "F1": {
+        "killed": 3,
+        "total": 3
+      },
+      "F2": {
+        "killed": 3,
+        "total": 3
+      },
+      "F3": {
+        "killed": 4,
+        "total": 5
+      }
+    }
+  },
+  "fixes": {
+    "applied": [
+      {
+        "bug": "BUG-F1-01",
+        "title": "Relier chaque libellé à sa case (attribut for = id de la case)",
+        "js": "document.querySelectorAll('#checkbox-example label').forEach(l => { l.htmlFor = l.querySelector('input').id; });document.querySelectorAll('#radio-btn-example label').forEach((l, k) => { const i = l.querySelector('input'); i.id = 'radio' + (k + 1); l.htmlFor = i.id; });"
+      },
+      {
+        "bug": "BUG-F2-01",
+        "title": "Limiter réellement les suggestions à 10",
+        "js": "const all = $('#autocomplete').autocomplete('option', 'source');$('#autocomplete').autocomplete('option', 'source', (req, res) => res($.ui.autocomplete.filter(all, req.term).slice(0, 10)));"
+      },
+      {
+        "bug": "BUG-F3-01",
+        "title": "Refuser un nom vide avant d'afficher l'alerte",
+        "js": "window.displayAlert = function () { var v = document.getElementById('name').value.trim(); alert(v ? 'Hello ' + v + ', share this practice page and share your knowledge' : 'Veuillez saisir votre nom.'); document.getElementById('name').value = ''; };"
+      }
+    ],
+    "pass": 15,
+    "total": 15,
+    "flips": [
+      {
+        "case": "TC-F1-05",
+        "before": "FAIL",
+        "after": "PASS"
+      },
+      {
+        "case": "TC-F2-05",
+        "before": "FAIL",
+        "after": "PASS"
+      },
+      {
+        "case": "TC-F3-05",
+        "before": "FAIL",
+        "after": "PASS"
+      }
+    ],
+    "verdicts": {
+      "F1": {
+        "TC-F1-01": "PASS",
+        "TC-F1-02": "PASS",
+        "TC-F1-03": "PASS",
+        "TC-F1-04": "PASS",
+        "TC-F1-05": "PASS"
+      },
+      "F2": {
+        "TC-F2-01": "PASS",
+        "TC-F2-02": "PASS",
+        "TC-F2-03": "PASS",
+        "TC-F2-04": "PASS",
+        "TC-F2-05": "PASS"
+      },
+      "F3": {
+        "TC-F3-01": "PASS",
+        "TC-F3-02": "PASS",
+        "TC-F3-03": "PASS",
+        "TC-F3-04": "PASS",
+        "TC-F3-05": "PASS"
+      }
+    }
+  }
+}
